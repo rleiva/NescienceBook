@@ -21,58 +21,57 @@ To address this difficulty, we decompose the representation problem into two com
 
 The analysis developed here relies on the notion of a \emph{representation oracle}. The oracle establishes the semantic relation between strings and entities by specifying, through an internal reconstruction function, which strings encode elements of $\mathcal{E}$. This abstraction separates the syntactic domain $\mathcal{B}^\ast$ from the ontological domain $\mathcal{E}$ while making explicit the assumptions required for reconstruction.
 
-Within this framework we study structural properties of representation oracles, including minimality and comparability, and examine the extent to which background knowledge may be internalized by the oracle. These properties help clarify the distinction between information carried explicitly by representations and information supplied implicitly by the oracle.
+Within this framework we study structural properties of representation oracles, and examine the extent to which background knowledge may be internalized by the oracle. These properties help clarify the distinction between information carried explicitly by representations and information supplied implicitly by the oracle.
 
-Finally, we classify representations according to their formal properties. In particular, we distinguish decodable, minimal, admissible, extended and effective representations, and analyze how these categories arise in scientific practice. These categories distinguish theoretical properties of representations from their actual use in scientific practice. They provide a framework for analyzing how representations may be refined, corrected, or replaced as scientific understanding develops. In this way, the theory of nescience places representation at the center of scientific development while clarifying its formal constraints and epistemic limits.
+Finally, we classify representations according to their formal properties. In particular, we distinguish decodable, admissible, extended and effective representations, and analyze how these categories arise in scientific practice. These categories distinguish theoretical properties of representations from their actual use in scientific practice. They provide a framework for analyzing how representations may be refined, corrected, or replaced as scientific understanding develops. In this way, the theory of nescience places representation at the center of scientific development while clarifying its formal constraints and epistemic limits.
 
 %
 % Section: Representation Oracle
 %
 
 \section{Representation Oracle}
+\label{sec:representation_oracle}
 
-The representation of the entities composing the set $\mathcal{E}$, which may not be effectively definable or enumerable, raises significant challenges (see Section~\ref{sec:scientific_representation}\index{Scientific representation} for an overview of proposed solutions in the scientific literature, and their limitations). This book presents a particular approach to this problem by dividing scientific representation into two closely related subproblems: the encoding of entities by means of representations, and the modeling of these representations by means of descriptions. From this perspective, scientific models do not explain entities directly, but rather explain them through their representations (see Figure~\ref{fig:representationProblem} in the Introduction reproduced here for ease of reference). In this section we focus on encoding; the role of descriptions is addressed in Chapter \ref{chap:Descriptions}.
+Scientific inquiry concerns entities that may be difficult or impossible to access directly. The theory of nescience approaches this problem by distinguishing two fundamental tasks: representing entities through suitable encodings, and developing descriptions that model those representations. Scientific models therefore explain entities indirectly, through the representations available to us (see Figure~\ref{fig:representationProblem}). This distinction separates the problem of scientific representation from that of scientific description. The present section addresses the former, while descriptions are investigated in Chapter~\ref{chap:Descriptions}. The philosophical challenges underlying these tasks are discussed in
+Sections~\ref{sec:scientific_observation} and~\ref{sec:scientific_representation}.
 
-% A4
-% \begin{figure}[t]
-% \centering
-% \begin{tikzpicture}
-%     \node[draw, ellipse, minimum width=3cm] (entities) at (0,0) {Entities};
-%     \node[draw, ellipse, minimum width=3cm] (representations) at (5,0) {Representations};
-%     \node[draw, ellipse, minimum width=3cm] (descriptions) at (10,0) {Descriptions};
-% 
-%     \draw[-{Latex[length=3mm]}] (representations) -- node[above,midway] {encode} (entities);
-%     \draw[-{Latex[length=3mm]}] (descriptions) -- node[above,midway] {model} (representations);
-%     \draw[dashed,-{Latex[length=3mm]}] (descriptions) to [bend right=45] node[above,midway] {explain?} (entities);
-% \end{tikzpicture}
-% \caption{\label{fig:representationProblem}The Problem of Understanding}
-% \end{figure}
-
-% Octavo
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-    \node[draw, ellipse, minimum width=1.5cm] (entities) at (0,0) {Entities};
-    \node[draw, ellipse, minimum width=1.5cm] (representations) at (4.25,0) {Representations};
-    \node[draw, ellipse, minimum width=1.5cm] (descriptions) at (9,0) {Descriptions};
 
-    \draw[-{Latex[length=3mm]}] (representations) -- node[above,midway] {encode} (entities);
-    \draw[-{Latex[length=3mm]}] (descriptions) -- node[above,midway] {model} (representations);
-    \draw[dashed,-{Latex[length=3mm]}] (descriptions) to [bend right=45] node[above,midway] {explain?} (entities);
+    \node[draw, ellipse, minimum width=1.5cm]
+        (entities) at (0,0) {Entities};
+    \node[draw, ellipse, minimum width=1.5cm]
+        (representations) at (4.25,0) {Representations};
+    \node[draw, ellipse, minimum width=1.5cm]
+        (descriptions) at (9,0) {Descriptions};
+
+    \draw[-{Latex[length=3mm]}]
+        (representations) --
+        node[above,midway] {encode} (entities);
+
+    \draw[-{Latex[length=3mm]}]
+        (descriptions) --
+        node[above,midway] {model} (representations);
+
+    \draw[dashed,-{Latex[length=3mm]}]
+        (descriptions) to [bend right=45]
+        node[above,midway] {explain?} (entities);
+
 \end{tikzpicture}
 \caption{The Problem of Understanding}
+\label{fig:representationProblem}
 \end{figure}
 
-In Kolmogorov complexity\index{Kolmogorov complexity}, the representation problem is usually approached by assuming that the set $\mathcal{E}$ is well defined and countable, and that a total encoding function $f : \mathcal{E} \rightarrow \mathbb{N}$ exists, analogous to a Gödel numbering\index{Gödel numbering}. The theory of nescience similarly adopts the idea that entities can be encoded as numbers, or equivalently as finite strings. Our approach, however, departs from this tradition by dropping the requirement that $\mathcal{E}$ be explicitly definable or enumerable.
+In Kolmogorov complexity\index{Kolmogorov complexity}, the objects under investigation are primarily finite binary strings, whose complexity is defined through the length of their shortest computational descriptions. The framework can also be applied to other mathematical objects when suitable finite encodings are available. The theory of nescience extends this perspective by explicitly investigating the relationship between entities and their representations, without assuming that every entity admits a finite encoding or that the set $\mathcal{E}$ is countable or effectively enumerable.
 
-Rather than postulating an encoding function with domain $\mathcal{E}$, we take as primitive the well-defined set of finite strings and assume the existence of an abstract oracle that internally associates certain strings with entities. More precisely, we introduce an oracle $\mathcal{O}_\mathcal{E}$ that acts as an abstract decision device, determining whether a string $r$ contains sufficient information to reconstruct an entity.
+For the purposes of this book, we restrict representations to finite binary strings, denoted by elements of $\mathcal{B}^\ast$. This restriction is adopted without loss of generality for information that admits a finite digital encoding. Texts, images, diagrams, experimental records, and other forms of representation can be considered insofar as they can be encoded as finite binary strings. At this level, the theory does not distinguish scientific representations from other types of representations (see the problems of ontology\index{Problem of ontology} and representational demarcation\index{Representational demarcation} in Section~\ref{sec:scientific_representation}).
 
-For the purposes of this book, and without loss of generality, we restrict attention to binary strings as the medium of representation.
+Rather than postulating an encoding function defined on all of $\mathcal{E}$, we take as primitive the well-defined set of finite binary strings and introduce an abstract representation oracle $\mathcal{O}_{\mathcal{E}}$. The oracle determines which strings are decodable and, through an internal reconstruction function, associates each accepted string with a unique entity in $\mathcal{E}$. Not every string must be accepted, and not every entity must admit a decodable representation.
 
 \begin{definition}
 \label{def:descriptions_topic}
-Given a set of entities \(\mathcal{E}\), a \emph{representation oracle}\index{Representation oracle}
-is a total decision oracle
+Given a set of entities \(\mathcal{E}\), a \emph{representation oracle}\index{Representation oracle} is a total decision oracle
 \[
 \mathcal{O}_{\mathcal{E}} : \mathcal{B}^\ast \longrightarrow \{\mathrm{true},\mathrm{false}\}
 \]
@@ -82,68 +81,108 @@ with the following semantics: there exists an oracle-internal partial \emph{reco
 \]
 whose domain coincides with the set of strings accepted by the oracle, that is,
 \[
-\operatorname{dom}(\delta_{\mathcal{O}})
-=
-\{\, r \in \mathcal{B}^\ast : \mathcal{O}_{\mathcal{E}}(r)=\mathrm{true} \,\}.
+\operatorname{dom}(\delta_{\mathcal{O}}) = \{\,r\in\mathcal{B}^\ast 
+: \mathcal{O}_{\mathcal{E}}(r)=\mathrm{true}\,\}.
 \]
 \end{definition}
 
-\noindent
-Equivalently, for every \(r \in \mathcal{B}^\ast\),
+Equivalently, for every $r\in\mathcal{B}^\ast$,
 \[
-\mathcal{O}_{\mathcal{E}}(r)=\mathrm{true} \, \Longleftrightarrow \, \delta_{\mathcal{O}}(r)\ \text{is defined}.
+\mathcal{O}_{\mathcal{E}}(r)=\mathrm{true} \quad\Longleftrightarrow
+\quad \delta_{\mathcal{O}}(r)\ \text{is defined}.
 \]
-When defined, $\delta_{\mathcal{O}}(r)$ yields a unique entity of $\mathcal{E}$ reconstructed from $r$ without any additional information. The function $\delta_{\mathcal{O}}$ is not assumed to be computable or explicitly characterizable, and serves only to fix the semantic interpretation of the oracle.
 
-The oracle $\mathcal{O}_{\mathcal{E}}$ is an idealized construct. For most collections of entities, it cannot be realized in practice, and no explicit decoding procedure associated with it can be provided. The role of $\mathcal{O}_{\mathcal{E}}$ is purely formal: it serves as a reference device for delimiting what representations of entities are in principle obtainable within the framework. Accordingly, $\mathcal{O}_{\mathcal{E}}$ is treated as a black box and is defined only through its input-output behavior. In this respect, $\mathcal{O}_{\mathcal{E}}$ is analogous to the oracle in an oracle Turing machine\index{Oracle Turing machine} (see Definition~\ref{def:Oracle-Turing-Machine}).
+When defined, $\delta_{\mathcal{O}}(r)$ yields a unique entity of $\mathcal{E}$ reconstructed from $r$ without requiring additional inputs. The function $\delta_{\mathcal{O}}$ is not assumed to be computable or explicitly characterizable, and serves only to fix the semantic interpretation of the oracle.
 
-Within this framework, only elements of $\mathcal{B}^\ast$, that is, finite binary strings, are eligible to serve as representations of entities (see the discussion of the ontology problem\index{Problem of ontology} in Section~\ref{sec:scientific_representation}). Other forms of representation (such as physical models, diagrams, or verbal descriptions) are admissible only insofar as they can be transcribed into binary strings. No distinction is drawn between scientific representations and other types of representations (see the discussion of representational demarcation\index{Representational demarcation} in Section~\ref{sec:scientific_representation}). Finally, it is essential to note that $\delta_{\mathcal O}$ is not required to be total: some binary strings may fail to represent any entity.
+The restriction to finite representations imposes an important limitation. Since $\mathcal{B}^\ast$ is countable and each accepted string is associated with a unique entity, any fixed oracle can reconstruct at most countably many distinct entities. Consequently, if $\mathcal{E}$ is uncountable, some of its elements necessarily remain beyond the reconstructive capacity of that oracle. The conditions under which an entity can be represented, and the resulting distinction between knowable and unknowable entities, will be examined in the following sections.
 
-In general, the internal oracle need not be unique for a given collection of entities, reflecting the plurality and ambiguity inherent in real-world scientific representation.
+The oracle $\mathcal{O}_{\mathcal{E}}$ is an idealized mathematical construct. It need not correspond to any realizable computational or physical device, and its internal reconstruction function may be inaccessible. Its purpose is to establish a formal reference for determining which representations can reconstruct which entities. Accordingly, the oracle is treated as a black box, characterized by its input-output behavior. In this respect, it is analogous to the oracle in an oracle Turing machine\index{Oracle Turing machine} (see Definition~\ref{def:Oracle-Turing-Machine}).
+
+Importantly, reconstruction must be distinguished from observation. The oracle establishes how a binary string is interpreted to reconstruct an entity, but it does not explain how that entity produces an observational record or whether a particular observation genuinely originates from it. Establishing such relationships requires additional assumptions about observation and measurement procedures (see the problems of observational access\index{Observational access} and measurement\index{Scientific measurement} in Section~\ref{sec:scientific_observation}).
+
+A representation oracle is not necessarily unique for a given set of entities. Different interpretation schemes may associate different strings with the same entities, or reconstruct the same entities from alternative encodings. The following proposition establishes a basic mathematical form of this flexibility.
 
 \begin{proposition}
 \label{prop:reconstruction_bijection}
 Let $\mathcal{E}$ be a set of entities, let $\delta_\mathcal{O}$ be a reconstruction function for an oracle $\mathcal{O}_\mathcal{E}$, and let $\pi : \mathcal{B}^\ast \to \mathcal{B}^\ast$ be a bijection. Define the partial function $\delta_\pi : \mathcal{B}^\ast \rightharpoonup \mathcal{E}$ by $\delta_\pi(x)=\delta_\mathcal{O}(\pi(x))$ for every $x \in \mathcal{B}^\ast$ such that $\delta_\mathcal{O}(\pi(x))$ is defined. Then $\delta_\pi$ is also a reconstruction function for $\mathcal{E}$.
 \end{proposition}
 \begin{proof}
-Since $\pi : \mathcal{B}^\ast \to \mathcal{B}^\ast$ is a total bijection and $\delta_\mathcal{O} : \mathcal{B}^\ast \rightharpoonup \mathcal{E}$ is a partial function, the composition $\delta_\pi = \delta_\mathcal{O} \circ \pi$ is again a partial function from $\mathcal{B}^\ast$ to $\mathcal{E}$.
-
-More explicitly, for each $x \in \mathcal{B}^\ast$, the value $\delta_\pi(x)$ is defined if and only if $\pi(x)$ lies in the domain of $\delta_\mathcal{O}$. Hence
+Since $\pi : \mathcal{B}^\ast \to \mathcal{B}^\ast$ is a total bijection and $\delta_\mathcal{O} : \mathcal{B}^\ast \rightharpoonup \mathcal{E}$ is a partial function, the composition $\delta_\pi = \delta_\mathcal{O} \circ \pi$ is again a partial function from $\mathcal{B}^\ast$ to $\mathcal{E}$. More explicitly, for each $x \in \mathcal{B}^\ast$, the value $\delta_\pi(x)$ is defined if and only if $\pi(x)$ lies in the domain of
+$\delta_\mathcal{O}$. Hence
 \[
-\operatorname{dom}(\delta_\pi) = \{x \in \mathcal{B}^\ast : \pi(x)\in\operatorname{dom}(\delta_\mathcal{O})\} = \pi^{-1}(\operatorname{dom}(\delta_\mathcal{O})).
+\operatorname{dom}(\delta_\pi) = \{x \in \mathcal{B}^\ast : \pi(x)\in\operatorname{dom}(\delta_\mathcal{O})\}
+= \pi^{-1}(\operatorname{dom}(\delta_\mathcal{O})).
 \]
 Whenever $\delta_\pi(x)$ is defined, we have
 \[
-\delta_\pi(x)=\delta_\mathcal{O}(\pi(x))\in\mathcal{E},
+\delta_\pi(x) = \delta_\mathcal{O}(\pi(x)) \in\mathcal{E},
 \]
-so \(\delta_\pi\) associates binary strings with entities of \(\mathcal{E}\). Therefore \(\delta_\pi\) is also a valid reconstruction function for \(\mathcal{E}\).
+so $\delta_\pi$ associates binary strings with entities of $\mathcal{E}$. Therefore $\delta_\pi$ is also a valid
+reconstruction function for $\mathcal{E}$.
 \end{proof}
 
-If $\pi$ is not the identity, then in general $\delta_\pi$ differs from $\delta_\mathcal{O}$, because it decodes strings after systematically transforming them by $\pi$. Thus a given set of entities may admit multiple reconstruction functions.
+If $\pi$ is not the identity, then in general $\delta_\pi$ differs from $\delta_\mathcal{O}$, because it decodes strings after systematically transforming them by $\pi$. Thus, even when the entities remain unchanged, their representations may be interpreted through different reconstruction functions.
 
-Rather than deploying individual oracles for each set $\mathcal{E}$, we could have employed a universal decision device. This is a machine $\mathcal{U}_\mathcal{O}$ that, given the encoding of an oracle $\mathcal{O}_\mathcal{E}$ and a string $r$ as input, computes $\mathcal{U}_\mathcal{O} \left( \langle \mathcal{O}_\mathcal{E}, r \rangle \right) = \mathcal{O}_\mathcal{E} \left( r \right)$. Universal machines are particularly applicable to the universal set $\xi$, encompassing all entities (see Section \ref{sec:descriptions_entities}). However, the theory of nescience is explicitly domain-relative: the choice of $\mathcal{E}$ determines which entities are under investigation and the oracle $\mathcal{O}_\mathcal{E}$ fixes the admissible style in which the entities are encoded. We work with entity sets $\mathcal{E}$ corresponding to different areas of knowledge, each associated with a single oracle $\mathcal{O}_\mathcal{E}$ that is most suitable to our current knowledge and practical needs.
+The proposition establishes the mathematical possibility of alternative encodings, without implying that every such encoding is equally suitable for scientific investigation. This flexibility is important because scientific
+disciplines employ different representation styles, even when investigating the same entities (see the problem of style\index{Problem of style} in Section~\ref{sec:scientific_representation}). A representation style specifies how information about an entity is organized and encoded, together with the conventions required to interpret that information. Different styles may emphasize different properties of an entity, depending on the questions under investigation.
 
 \begin{example}
 \label{ex:description_dna}
-Consider the case when the entities under study are animals. Initially, one might use detailed physical descriptions of animals as encodings. In this scenario, the internal reconstruction function would be a hypothetical machine capable of reconstructing the original animal from its description. As our understanding of biology advances, we might instead adopt an alternative encoding based on the animals' DNA\index{DNA}. Both of these encodings serve as representations of the entities.
+Consider a research domain whose entities are animals. One representation style might use detailed anatomical
+and physiological records, while another might use genetic information, such as DNA\index{DNA} sequences. Each style captures different aspects of the animals and may be useful for different scientific purposes. Neither style necessarily provides sufficient information to reconstruct an entire individual animal, including its history and acquired characteristics.
 \end{example}
 
-As illustrated in Proposition \ref{prop:reconstruction_bijection} and Example \ref{ex:description_dna}, the entities in $\mathcal{E}$ can be encoded in multiple ways (see the problem of style\index{Problem of style} in Section \ref{sec:scientific_representation}). Different oracles accommodate different encoding schemes. In practical terms, some strings provide more adequate representations of an entity than others (see the standard of accuracy\index{Standard of accuracy} in Section \ref{sec:scientific_representation}). The optimal representation style depends on the type of questions we aim to answer.
+Example \ref{ex:description_dna} illustrates how different encoding schemes may be considered for the same set of entities, each with its own interpretation mechanism. The information supplied by a particular representation must be distinguished from the additional information that might be required for complete reconstruction.
 
 \begin{notation}
 We denote by $\mathfrak{O}_{\mathcal{E}}$ the class of all representation oracles over the set of entities $\mathcal{E}$.
 \end{notation}
 
-Representations must not only correspond to entities but must also be relevant to them (see the requirement of directionality\index{Requirement of directionality} below in this section, in Chapter \ref{chap:Miscoding}, and in Section \ref{sec:scientific_representation}).
+The mathematical definition places no restrictions on the internal reconstruction conventions of these oracles beyond those already stated. Consequently, different oracles may distribute the information required for reconstruction differently between their input representations and their internal mechanisms. Although this generality is useful for the mathematical development of the theory, not every reconstruction convention is equally convenient for scientific investigation. In particular, two desirable properties deserve consideration: limiting unnecessary information hard-wired into the oracle and avoiding the combination of unrelated representation styles.
 
-We employ an oracle function rather than an oracle relation $\mathcal{R}_\mathcal{O} \subseteq \mathcal{B}^\ast \times \mathcal{E}$, not merely to associate strings with their corresponding entities, but to reconstruct an entity from its representation. The internal oracle's ability to recover original entities underpins our capacity to make hypotheses about entities based on their representations (see surrogative reasoning\index{Surrogative reasoning} in Section \ref{sec:scientific_representation}). According to the theory of nescience, scientific inquiry involves not only learning how to encode entities properly but also understanding the mechanisms by which internal reconstruction functions decode them. In this sense, the purpose of encoding entities in the theory of nescience differs fundamentally from that in Shannon's information theory, as illustrated in Example \ref{ex:shannon_encoding}.
+% Subsection: Information in Representations
+
+\subsection*{Information in Representations}
+
+Ideally, the information required to reconstruct an individual entity should be supplied, as far as possible, through its representation rather than being stored within the oracle. The oracle may incorporate general knowledge needed to interpret a representation, including encoding conventions, mathematical operations, and background rules applicable to an entire class of entities. Such information is often unavoidable and does not, by itself, make a reconstruction convention unsuitable. However, if the oracle contains extensive information about particular entities, their representations may become little more than identifiers. Although such identifiers may permit exact reconstruction, the information of scientific interest would remain inside the oracle instead of being available for independent analysis. The distinction can be illustrated by a simple example.
 
 \begin{example}
 \label{ex:shannon_encoding}
-Take, for instance, a set $\mathcal{E}$ consisting of two books: "The Ingenious Gentleman Don Quixote of La Mancha" and "The Tragedy of Romeo and Juliet". We might encode the first book with the string "0" and the second with the string "1". While these strings allow us to uniquely identify each book within the set, they do not qualify as valid encodings within the theory of nescience. In information theory, the goal is to uniquely identify an object based on a reference, assuming mutual agreement between the sender and the receiver about the mapping from references to objects. In contrast, the theory of nescience seeks representations that preserve the richness and detail of the original entities. For example, it would be impossible to hypothesize about Cervantes'\index{Cervantes} influence on Shakespeare\index{Shakespeare} using only the strings "0" and "1".
+Consider a set $\mathcal{E}$ consisting of two books: ``The Ingenious Gentleman Don Quixote of La Mancha'' and ``The Tragedy of Romeo and Juliet''. We could encode the first book with the binary string $0$ and the second with $1$. Such an encoding is perfectly adequate for communicating which of the two books is intended, provided
+that the sender and receiver share the corresponding codebook. Information theory places no restriction on using short identifiers when the necessary information is available to the receiver. Within the theory of nescience, an oracle containing a lookup table with the complete contents of both books could also reconstruct
+them from these identifiers. However, the information required for reconstruction would reside almost entirely
+within the oracle rather than in the representations. The identifiers $0$ and $1$, considered without that additional information, would provide no basis for investigating Cervantes'\index{Cervantes} possible influence on Shakespeare\index{Shakespeare}.
 \end{example}
 
-One possible response to the limitation discussed in Example \ref{ex:shannon_encoding}, where entities are encoded using overly simplistic strings that fail to capture their internal structure, would be to require the set $\mathcal{E}$ to be infinite, as is done in Kolmogorov complexity. However, while requiring $\mathcal{E}$ to be infinite prevents all entities from being encoded using uniformly short strings, it does not prevent the use of representations that, although longer, remain arbitrary and devoid of semantic content. That is, they do not allow us to make meaningful inferences about the original entities based solely on their representations. To enable such reasoning, the encoding must preserve essential structural and semantic features of the entities, not just their identity.
+Example \ref{ex:shannon_encoding} illustrates the practical value of avoiding unnecessary entity-specific information within the reconstruction mechanism. This preference does not require the oracle to contain no background information. Nor does it require its internal mechanism to be simple, its binary encoding to be short, or its accepted representations to have minimum length. A representation convention may be redundant, verbose, or computationally demanding while still making the information needed for scientific analysis available through its representations. The objective is therefore not to minimize the overall complexity of the oracle, but to avoid hiding information about particular entities that could instead be supplied through their representations. The mathematical definition of a representation oracle does not enforce this preference. Distinguishing information legitimately required by a representation convention from unnecessary entity-specific information may depend on how the reconstruction mechanism is organized and interpreted. Researchers should therefore consider this distinction when selecting or designing the reconstruction conventions used in a scientific investigation.
+
+A second desirable property is that a representation oracle should preferably operate according to a single, coherent representation style. In principle, an oracle may recognize representations expressed in several unrelated styles, selecting the appropriate reconstruction procedure according to the input string. Such flexibility is compatible with the mathematical definition of a representation oracle. However, it may complicate the comparison of representations and the identification of regularities shared by their corresponding entities. In particular, differences between representations may arise from the encoding conventions rather than from differences between the entities themselves.
+
+\begin{example}
+\label{ex:multiple_representation_styles}
+Consider the set of polynomials with rational coefficients and degree at most $n$. One representation style consists of encoding a polynomial
+\[
+p(x)=a_0+a_1x+\cdots+a_nx^n
+\]
+by means of the sequence of its coefficients $(a_0,a_1,\ldots,a_n)$. An alternative representation style consists of encoding the same polynomial by means of its exact values at $n+1$ fixed distinct rational points,
+\[
+(p(x_0),p(x_1),\ldots,p(x_n)).
+\]
+Both styles permit the exact reconstruction of the polynomial. In the first case, reconstruction consists of interpreting the coefficients, whereas in the second case, reconstruction relies on polynomial interpolation.
+
+Suppose that a representation oracle accepts both styles, with a prefix indicating which interpretation procedure should be applied. Although this oracle need not contain particular information about individual polynomials, the resulting representations are expressed using different conventions. Consequently, comparing two representations directly may require first determining which convention each uses and, when appropriate, converting them to a common form. Adopting a common representation style simplifies such comparisons and allows
+the researcher to focus on differences between the polynomials rather than differences between their encodings.
+\end{example}
+
+A single representation style may support considerable flexibility, provided that its representations follow a coherent set of interpretation conventions. Nor does a common style need to produce the shortest or most computationally efficient representations. The purpose of consistency is to facilitate comparison, not to impose an optimal encoding. Similarly, the use of multiple representation styles is not necessarily undesirable in every application. Different styles may capture complementary information, and their combination may be useful when investigating relationships that are difficult to identify within a single representation convention. Nevertheless, when the objective is to compare representations or discover common regularities, selecting a coherent representation style can reduce unnecessary complications.
+
+The two preferences (avoiding unnecessary hard-wired entity information and adopting a single, coherent representation style) are methodological considerations rather than additional mathematical requirements. A representation oracle is well defined whenever it satisfies the formal definition introduced earlier, regardless of how much information its reconstruction mechanism contains or how many representation styles it recognizes. For practical scientific investigation, however, researchers should preferably select reconstruction conventions that make entity-specific information explicit in the representations and maintain
+consistency in how that information is encoded and interpreted.
+
+These considerations are complementary. Avoiding unnecessary hard-wired information makes representations more informative and independently useful. Adopting a coherent representation style facilitates their comparison and the identification of common regularities. Neither preference guarantees that the resulting representations are complete, correct, or suitable for every scientific purpose. T heir quality must be evaluated in relation to the entities and questions under investigation. Furthermore, the two preferences cannot always be assessed solely from the input-output behavior of an abstract oracle. Determining whether information is unnecessarily internalized, or whether several encoding conventions should be regarded as distinct styles, may require
+additional knowledge about the reconstruction procedures involved. For this reason, we do not impose these preferences as formal restrictions on representation oracles.
+
+Throughout the theoretical development, the selected oracle provides the mathematical reference for reconstruction. Different investigations may employ different oracles, and the choice of reconstruction convention remains part of the practical design of the representational problem.
 
 %
 % Section: Decodable Representations
@@ -166,7 +205,6 @@ We define the set of \emph{decodable representations}\index{Decodable representa
 We say the finite binary string $r \in \mathcal{B}^\ast$ is a \emph{decodable representation}\index{Decodable representation} if $r \in \mathcal{R}_{\mathcal{O}_{\mathcal{E}}}^{\top}$.
 \end{definition}
 
-\noindent
 Equivalently, we have that
 \[
 \mathcal{R}_{\mathcal{O}_{\mathcal{E}}}^{\top}
@@ -183,18 +221,8 @@ $\mathcal{R}_{\mathcal O}^{\top}$ or simply $\mathcal{R}^{\top}$.
 The subset $\mathcal{R}^{\top}$ of representations an oracle can decode depends on the reconstruction function implemented by the oracle, and therefore on the representation style associated with that function.
 
 \begin{example}
-\label{ex:formal_languages_oracles}
-Let $\mathcal{E}$ be the set of formal languages over a fixed alphabet $\Sigma = \{a,b,c\}$. A representation of a language is a finite string encoding a rule or computational mechanism that generates or recognizes that language. Different representation styles correspond to different classes of computational models, each providing the oracle with distinct reconstruction capabilities.
-
-Consider three representation styles:
-
-A \emph{finite-automaton style}, in which representations encode finite automata\index{Finite automaton}. The oracle reconstructs the language recognized by each automaton. Under this style, the oracle-knowable entities are precisely the \emph{regular languages}\index{Regular languages}.
-
-A \emph{pushdown-automaton style}, in which representations encode nondeterministic pushdown automata\index{Pushdown automaton} or context-free grammars\index{Context-free grammar}. The oracle reconstructs the language recognized by the automaton or generated by the grammar. This style makes all context-free languages knowable, including those that are not regular.
-
-A \emph{Turing-machine style}, in which representations encode Turing machines\index{Turing machine}. The oracle reconstructs the language recognized by each machine. This style makes all recursively enumerable languages knowable, including those that are not context-free.
-
-Each representation style corresponds to a different oracle and determines a different set of oracle-knowable entities. Since the regular languages form a proper subset of the context-free languages, which in turn form a proper subset of the recursively enumerable languages, these three oracles exhibit strictly increasing reconstructive power.
+\label{ex:molecular_representation_styles}
+Let $\mathcal{E}$ be a set of molecular structures, understood as graphs specifying atoms and their chemical bonds. Consider two representation oracles operating over this same set of entities. The first oracle, $\mathcal{O}_1$, interprets molecular formulas, which specify the number of atoms of each chemical element. It reconstructs a molecular structure when the formula uniquely determines that structure within $\mathcal{E}$. The second oracle, $\mathcal{O}_2$, interprets representations written in SMILES notation, which specifies molecular connectivity through a sequence of symbols representing atoms, bonds, branches, and rings. For example, the molecular structure of propane can be represented by the formula \texttt{C3H8} under $\mathcal{O}_1$ is not recognized by the oracle $\mathcal{O}_2$, which expects the string \texttt{CCC}. Both representations reconstruct the same entity, although they follow different encoding styles.
 \end{example}
 
 An entity may admit more than one decodable representation under a given oracle. It is therefore useful to isolate, for each entity \(e \in \mathcal{E}\), the subset of decodable representations that reconstruct exactly that entity.
@@ -214,59 +242,59 @@ The set \(\mathcal{R}_{\mathcal{O}, e}^{\top}\) collects all the oracle-accepted
 When the oracle is clear from the context, we may write \(\mathcal{R}_{e}^{\top}\) instead of \(\mathcal{R}_{\mathcal{O}, e}^{\top}\).
 \end{notation}
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[line width=1pt, >=Stealth]
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}[line width=1pt, >=Stealth]
 
-%--- left outer ellipse -------------------------------------------
-\draw[fill=gray!25] (-3,0) ellipse (1.5 and 2);          % 𝔅* (grey background)
-\node at (-4.2,-2.4) {$\mathcal{B}^{*}$};
+% %--- left outer ellipse -------------------------------------------
+% \draw[fill=gray!25] (-3,0) ellipse (1.5 and 2);          % 𝔅* (grey background)
+% \node at (-4.2,-2.4) {$\mathcal{B}^{*}$};
 
-%--- left inner region R_{e1} -------------------------------------
-\draw (-3,1) ellipse (1 and 0.7);                      % 𝑅_{e1}
-\node[anchor=east] at (-2.8,1) {$r_{1}$};
-\fill (-2.7,1) circle (5pt);                           % black dot r1
-% \node at (-3.2,0) {$\mathcal{R}_{e_1}$};
+% %--- left inner region R_{e1} -------------------------------------
+% \draw (-3,1) ellipse (1 and 0.7);                      % 𝑅_{e1}
+% \node[anchor=east] at (-2.8,1) {$r_{1}$};
+% \fill (-2.7,1) circle (5pt);                           % black dot r1
+% % \node at (-3.2,0) {$\mathcal{R}_{e_1}$};
 
-%--- right outer ellipse ------------------------------------------
-\draw (3,0) ellipse (1.5 and 2);                         % ℰ (white background)
-\node at (4.4,-2.4) {$\mathcal{E}$};
+% %--- right outer ellipse ------------------------------------------
+% \draw (3,0) ellipse (1.5 and 2);                         % ℰ (white background)
+% \node at (4.4,-2.4) {$\mathcal{E}$};
 
-%--- right inner grey region --------------------------------------
-\draw[fill=gray!25] (3,0.25) ellipse (1.3 and 1.5);
+% %--- right inner grey region --------------------------------------
+% \draw[fill=gray!25] (3,0.25) ellipse (1.3 and 1.5);
 
-%--- entities e1 and e2 -------------------------------------------
-\fill (3.1,1.3) circle (5pt);                          % e1 dot
-\node[anchor=west] at (3.3,1.3) {$e_{1}$};
+% %--- entities e1 and e2 -------------------------------------------
+% \fill (3.1,1.3) circle (5pt);                          % e1 dot
+% \node[anchor=west] at (3.3,1.3) {$e_{1}$};
 
-\fill (3.2,-1.5) circle (5pt);                         % e2 dot
-\node[anchor=west] at (3.4,-1.5) {$e_{2}$};
+% \fill (3.2,-1.5) circle (5pt);                         % e2 dot
+% \node[anchor=west] at (3.4,-1.5) {$e_{2}$};
 
-%--- oracle barrier -----------------------------------------------
-\draw (0,-2.4) -- (0,2.4);
-\node[below=2pt] at (0,-2.4) {oracle};
+% %--- oracle barrier -----------------------------------------------
+% \draw (0,-2.4) -- (0,2.4);
+% \node[below=2pt] at (0,-2.4) {oracle};
 
-%--- curved two-piece arrow (solid then dashed) -------------------
-\path
-  (-2.2,1)                                     % start at r1
-  .. controls (-1,2.2) and (-0.4,2) .. (0,2)   % solid part up to barrier
-  node[pos=0.55]{};                            % (dummy to split the path)
+% %--- curved two-piece arrow (solid then dashed) -------------------
+% \path
+%   (-2.2,1)                                     % start at r1
+%   .. controls (-1,2.2) and (-0.4,2) .. (0,2)   % solid part up to barrier
+%   node[pos=0.55]{};                            % (dummy to split the path)
 
-\draw[line width=1pt] (-2.7,1) .. controls (-1.5,2) and (-0.4,2) .. (0,2);
+% \draw[line width=1pt] (-2.7,1) .. controls (-1.5,2) and (-0.4,2) .. (0,2);
 
-\draw[line width=1pt,dashed,-Stealth]
-      (0,2) .. controls (1.3,2.1) and (2.4,1.9) .. (3.05,1.3);
+% \draw[line width=1pt,dashed,-Stealth]
+%       (0,2) .. controls (1.3,2.1) and (2.4,1.9) .. (3.05,1.3);
 
-\end{tikzpicture}
-\caption{\label{fig:entities_topics_1}Encodings and Entities}
-\end{figure}
+% \end{tikzpicture}
+% \caption{\label{fig:entities_topics_1}Encodings and Entities}
+% \end{figure}
 
 % \begin{figure}[h]
 % \centering\includegraphics[scale=0.5]{entities_topics_1}
 % \caption{\label{fig:entities_topics_1}Encodings and Entities.}
 % \end{figure}
 
-We distinguish between \emph{knowable} and \emph{unknowable} entities (see the gray areas in Figure~\ref{fig:entities_topics_1}; for example, the entity $e_2$ is not encoded by any string). An entity is said to be knowable if the oracle can reconstruct it from at least one decodable representation string. Knowability is therefore always relative to the particular oracle under consideration.
+We distinguish between \emph{knowable} and \emph{unknowable} entities. An entity is said to be knowable if the oracle can reconstruct it from at least one decodable representation string. Knowability is therefore always relative to the particular oracle under consideration.
 
 \begin{definition}
 \label{def:knowable_entity}
@@ -276,17 +304,7 @@ We say that an entity $e \in \mathcal{E}$ is \emph{oracle knowable}\index{Oracle
 An entity that is unknowable with respect to one oracle, for example because that oracle's internal reconstruction mechanism or representation style is too weak, may become knowable with respect to another oracle that adopts a different style or has greater reconstructive capacity.
 
 \begin{example}
-Consider Example~\ref{ex:formal_languages_oracles}. The language
-\[
-L_1 = \{\, a^n b^n \mid n \ge 0 \,\}
-\]
-cannot be recognized by any finite automaton, and therefore it is not decodable under the finite-automaton representation style. However, it can be generated by a context-free grammar, and thus becomes decodable under the pushdown-automaton style.
-
-Similarly, the language
-\[
-L_2 = \{\, a^n b^n c^n \mid n \ge 0 \,\}
-\]
-is not context-free and therefore cannot be decoded under the pushdown-automaton style, but it can be recognized by a Turing machine. Consequently, it becomes decodable under the Turing-machine representation style.
+Consider the two representation oracles introduced in Example~\ref{ex:molecular_representation_styles}. The molecular formula \texttt{C2H6O} corresponds to more than one molecular structure, including ethanol and dimethyl ether. Consequently, the oracle $\mathcal{O}_1$ cannot uniquely reconstruct either molecule from this formula and therefore rejects it. However, the SMILES representations \texttt{CCO} and \texttt{COC} specify the distinct molecular structures of ethanol and dimethyl ether, respectively. The oracle $\mathcal{O}_2$ can therefore accept these representations and reconstruct their corresponding entities. Thus, although both oracles operate over the same set $\mathcal{E}$, ethanol is decodable under $\mathcal{O}_2$ but not under $\mathcal{O}_1$. This illustrates how the choice of representation style determines which entities can be reconstructed by a given oracle.
 \end{example}
 
 We are interested in the set of all those entities that are knowable, that is, the entities for which there exists at least one representation that decodes the entity.
@@ -336,368 +354,154 @@ By Proposition~\ref{prop:countable_oracle_knowable}, the set \(\mathcal{E}_{\mat
 
 \begin{example}
 \label{ex:unknowability_real_numbers}
-Consider the case in which the entities under study are real numbers, so that \(\mathcal{E}=\mathbb{R}\).
-Since the set of finite binary strings \(\mathcal{B}^\ast\) is countable, any oracle \(\mathcal{O}_{\mathcal{E}}\) can decode at most countably many representations. Consequently, the set of oracle-knowable real numbers
-\[
-\mathcal{E}_{\mathcal{O}}^{\top}
-=
-\{\,\delta_{\mathcal O}(r)\mid r\in\mathcal{R}_{\mathcal O}^{\top}\,\}
-\]
-is countable. Because the set of real numbers \(\mathbb{R}\) is uncountable, there must exist real numbers that cannot be reconstructed from any finite binary representation under the oracle.
+Consider the case in which the entities under study are real numbers, so that $\mathcal{E}=\mathbb{R}$.
+Since the set of finite binary strings \(\mathcal{B}^\ast\) is countable, any oracle $\mathcal{O}_{\mathcal{E}}$ can decode at most countably many representations. Consequently, the set of oracle-knowable real numbers $\mathcal{E}_{\mathcal{O}}^{\top}$ is countable. Because the set of real numbers $\mathbb{R}$ is uncountable, there must exist real numbers that cannot be reconstructed from any finite binary representation under the oracle.
 \end{example}
 
 Example~\ref{ex:unknowability_real_numbers} illustrates a fundamental limitation of representation-based knowledge. In domains where the set of possible entities is uncountable, the space of entities necessarily exceeds the space of finite representations available to us. As a consequence, even an idealized oracle cannot make all entities knowable through finite descriptions.
 
-%
-% Minimal Representations
-%
+% Subsection: Representational Complexity Floor
 
-\section{Minimal Representations}
+\subsection*{Representational Complexity Floor}
 
-Once a representation oracle $\mathcal{O}$ and the notion of decodable representation have been defined, it becomes possible to compare different representations of a given entity. In general, an entity $e \in \mathcal{E}$ may admit multiple distinct decodable representations, since different binary strings may contain sufficient information for the oracle to reconstruct the same entity. These representations may differ significantly in length, reflecting the presence of symbols that are not strictly required for reconstruction.
-
-From a theoretical perspective, it is therefore natural to identify those representations that encode an entity in the most economical manner. Intuitively, such representations are those for which no shorter decodable representation of the same entity exists under the oracle: if a shorter representation existed that allowed the oracle to reconstruct the same entity, the longer one would not be minimal. We refer to these encodings as \emph{minimal representations}. They form one of the most stringent classes of representations in the theory of nescience, since they require shortest-length decodability for a given entity under a fixed oracle.
-
-\begin{definition}
-\label{def:nonredundant_description}
-Let $\mathcal{E}$ be a set of entities, and $\mathcal{O}_\mathcal{E}$ be an oracle with reconstruction function $\delta$. We say that the decodable representation $r \in \mathcal{R}^{\top}$ is a \emph{minimal}\index{Minimal representation} representation if there is no decodable representation $s\in\mathcal{R}^{\top}$ such that
-\[
-l(s) < l(r) \wedge\ \delta(s) = \delta(r)
-\]
-We denote by $\mathcal{R}^{\star}_{\mathcal{O}_{\mathcal{E}}}$ the set of minimal representations for $\mathcal{E}$.
-\end{definition}
-
-Because the internal reconstruction mechanism of the oracle is abstract and, in general, inaccessible, minimal representations must be understood as theoretical objects defined relative to the oracle's fixed reconstruction function. The set of minimal representations consists of the shortest decodable representations of each oracle-knowable entity. Together with the reconstruction function, this set identifies the entities that the oracle can reconstruct and the shortest strings from which they can be recovered.
-
-\begin{notation}
-When the set of entities $\mathcal{E}$ is clear from the context we write $\mathcal{R}^{\star}_{\mathcal{O}}$, and when the oracle is also clear we simply write $\mathcal{R}^{\star}$.
-\end{notation}
-
-An entity may admit multiple minimal representations, each of equal length and decodable by the oracle. It is therefore convenient to consider the collection of all minimal representations that reconstruct the same entity.
-
-\begin{definition}
-Let $\mathcal{O}$ be a representation oracle with reconstruction function $\delta : \mathcal{B}^\ast \rightharpoonup \mathcal{E}$, and let $e \in \mathcal{E}$ be an entity. We define the \emph{set of minimal representations of $e$} as
-\[
-\mathcal{R}^{\star}_{e} = \bigl\{r \in \mathcal{R}^{\star} \;\big|\; \delta(r)=e \bigr\}.
-\]
-\end{definition}
-
-In other words, $\mathcal{R}^{\star}_{e}$ is the set of all minimal representations that decode the entity $e$ under the oracle $\mathcal{O}$.
-
-\begin{example}
-Let $\mathcal{E}$ be a set of entities consisting of chemical compounds, and let $\mathcal{O}_{\mathcal{E}}$ be a representation oracle whose reconstruction function $\delta$ maps valid molecular encodings to their corresponding molecular structure (e.g., as a labeled graph of atoms and bonds). Assume that the oracle accepts strings written in a non-canonical linear encoding scheme in which any traversal-compatible ordering of atoms is permitted, provided that the resulting string encodes the correct connectivity. In particular, different linearizations of the same molecular graph may yield distinct valid strings. Consider the molecule ethanol, denoted by $e \in \mathcal{E}$. Under such a non-canonical encoding, the same molecule may admit multiple valid representations of equal length. For instance,
-\[
-r_1 = \texttt{CCO}, \qquad r_2 = \texttt{OCC}.
-\]
-Both strings are valid encodings under the chosen convention and satisfy
-\[
-\delta(r_1)=\delta(r_2)=e.
-\]
-Moreover, they have the same length, reflecting two different admissible linearizations of the same molecular structure. Assuming that no shorter valid encoding exists for this molecule within the given encoding scheme, both $r_1$ and $r_2$ are minimal representations of $e$, that is,
-\[
-r_1, r_2 \in \mathcal{R}^\star_e.
-\]
-\end{example} 
-
-Before studying the properties of minimal representations, it is important to establish that such representations always exist for entities that the oracle can decode. Intuitively, if an entity admits at least one decodable representation, then among all such representations there must be one of minimal length. The following proposition formalizes this observation.
-
-\begin{proposition}
-Let $\mathcal{O}$ be a representation oracle and let $e \in \mathcal{E}$ be a oracle-knowable entity. Then there exists at least one minimal representation $r \in \mathcal{R}^{\star}_{e}$.
-\end{proposition}
-
-\begin{proof}
-Since $e$ is decodable, there exists at least one representation $r_0 \in \mathcal{R}^{\top}$ such that $\delta(r_0)=e$. Hence the set
-\[
-A_e = \{\, l(r) : r \in \mathcal{R}^{\top},\ \delta(r)=e \,\} \subseteq \mathbb{N}
-\]
-is non-empty. Because $\mathbb{N}$ is well ordered, the set $A_e$ admits a minimum element, say $m$. Choose a representation $r \in \mathcal{R}^{\top}$ such that $\delta(r)=e$ and $l(r)=m$. By definition of $m$, there exists no representation $s \in \mathcal{R}^{\top}$ such that $\delta(s)=e$ and $l(s) < l(r)$. Therefore, $r$ is a minimal representation of $e$, and thus $r \in \mathcal{R}^{\star}_{e}$.
-\end{proof}
-
-This result shows that every decodable entity admits at least one minimal representation. In general, however, the minimal representation of an entity need not be unique: several distinct strings may achieve the same minimal length while still allowing the oracle to reconstruct the same entity.
-
-\begin{example}
-Let $\mathcal{E}$ be a set of entities consisting of finite undirected graphs with labeled vertices, and let $\mathcal{O}_{\mathcal{E}}$ be a representation oracle whose reconstruction function $\delta$ interprets binary strings as adjacency matrices encoded row by row. A string $r \in \mathcal{B}^\ast$ is decodable if it encodes an integer $n$ (the number of vertices) followed by $n^2$ bits specifying the adjacency matrix. The oracle ignores any additional trailing bits beyond this structure.
-
-Consider the graph $e \in \mathcal{E}$ consisting of two vertices connected by a single edge. The following strings are all decodable representations of $e$:
-\[
-r_1 = [n=2][0110][0000], \;
-r_2 = [n=2][0110][\text{metadata}], \;
-r_3 = [n=2][0110]
-\]
-They satisfy $\delta(r_1)=\delta(r_2)=\delta(r_3)=e$. However, $r_1$ and $r_2$ contain additional symbols that are ignored by the reconstruction function, and therefore play no role in determining the entity. Among these representations, $r_3$ has minimal length.
-\end{example}
-
-The sets $\mathcal{R}^\star_{e}$ introduced above collect the minimal representations associated with each individual decodable entity. The next proposition shows that these sets exhaust the whole set of minimal representations: every minimal representation belongs to exactly one such class, namely, the class determined by the entity reconstructed by the oracle.
-
-\begin{proposition}
-Let $\mathcal{E}$ be a set of entities and $\mathcal{O}_\mathcal{E}$ be a representation oracle with reconstruction function $\delta$. We have that
-\[
-\mathcal{R}^{\star}_{\mathcal{O}_\mathcal{E}} = \bigcup_{e \in \mathcal{E}_{\mathcal{O}}^{\top}}\mathcal{R}^{\star}_{e}.
-\]
-\end{proposition}
-\begin{proof}
-First, let $r \in \mathcal{R}^{\star}_{\mathcal{O}_\mathcal{E}}$. Since $r$ is a minimal representation, it is in particular decodable, so $\delta(r)$ is defined. Let $e=\delta(r)$. Then $e\in\mathcal{E}_{\mathcal{O}}^{\top}$ by definition of knowable entity. Moreover, since $r \in \mathcal{R}^{\star}$ and $\delta(r)=e$, the definition of $\mathcal{R}^{\star}_{e}$ gives $r \in \mathcal{R}^{\star}_{e}$. Hence
-\[
-r\in \bigcup_{e\in\mathcal{E}_{\mathcal{O}}^{\top}}\mathcal{R}^{\star}_{e},
-\]
-and therefore
-\[
-\mathcal{R}^{\star}_{\mathcal{O}_\mathcal{E}} \subseteq \bigcup_{e\in\mathcal{E}_{\mathcal{O}}^{\top}}\mathcal{R}^{\star}_{e}.
-\]
-Conversely, let
-\[
-r\in \bigcup_{e\in\mathcal{E}_{\mathcal{O}}^{\top}}\mathcal{R}^{\star}_{e}.
-\]
-Then there exists some $e \in \mathcal{E}_{\mathcal{O}}^{\top}$ such that $r\in\mathcal{R}^{\star}_{e}$. By definition of $\mathcal{R}^{\star}_{e}$, this means that $r\in\mathcal{R}^{\star}_{\mathcal{O}_\mathcal{E}}$ and $\delta(r)=e$. In particular, $r\in\mathcal{R}^{\star}$. Therefore
-\[
-\bigcup_{e\in\mathcal{E}_{\mathcal{O}}^{\top}}\mathcal{R}^{\star}_{e}\subseteq \mathcal{R}^{\star}_{\mathcal{O}_\mathcal{E}}.
-\]
-\end{proof}
-
-Minimal representations correspond to entities through the reconstruction function of the oracle. It is therefore natural to ask whether a single minimal representation could correspond to more than one entity. The following proposition shows that this cannot occur: the sets of minimal representations associated with different entities are disjoint.
-
-\begin{proposition}
-Let $e_1,e_2 \in \mathcal{E}$ with $e_1 \neq e_2$. Then
-\[
-\mathcal{R}^\star_{e_1} \cap \mathcal{R}^\star_{e_2} = \varnothing .
-\]
-\end{proposition}
-\begin{proof}
-Suppose, for contradiction, that there exists a string $r \in \mathcal{R}^\star_{e_1} \cap \mathcal{R}^\star_{e_2}$. By definition of $\mathcal{R}^\star_{e_1}$ we have that $\delta(r)=e_1$, and by definition of $\mathcal{R}^\star_{e_2}$ we have $\delta(r)=e_2$. Since $\delta$ is a function on its domain, it assigns a unique value to each $r \in \mathcal{B}^\ast$ for which it is defined. Hence $e_1=e_2$, contradicting the assumption that $e_1 \neq e_2$.
-\end{proof}
-
-This proposition shows that the sets $\mathcal{R}^\star_{e}$ form a collection of pairwise disjoint subsets of $\mathcal{R}^\star$. Consequently, each minimal representation identifies a unique entity under the oracle, and the reconstruction function $\delta$ induces a natural partition of the set of minimal representations according to the entities they encode.
-
-A natural question is whether the notion of minimal representation depends on the particular coding scheme used to write representations as binary strings. The following proposition shows that minimality is invariant under any computable bijection that merely renames representations without altering their lengths. In this sense, minimal representations are stable under effective recodings of fixed size.
-
-\begin{proposition}
-Let $\mathcal{O}_{\mathcal{E}}$ be a representation oracle with reconstruction function $\delta_{\mathcal{O}}$, and let $f:\mathcal{B}^\ast \to \mathcal{B}^\ast$ be a total computable bijection such that $l(f(x)) = l(x)$ for all $x \in \mathcal{B}^\ast$. Define the transported oracle $\mathcal{O}'_{\mathcal{E}}$ by $\mathcal{O}'_{\mathcal{E}}(x) = \mathcal{O}_{\mathcal{E}}(f^{-1}(x))$, with reconstruction function $\delta_{\mathcal{O}'}(x)
-= \delta_{\mathcal{O}}(f^{-1}(x))$ whenever the right-hand side is defined. Then, for every $r \in \mathcal{B}^\ast$,
-\[
-r \in \mathcal{R}^\star_{\mathcal{O}_{\mathcal{E}}}
-\quad\Longleftrightarrow\quad
-f(r) \in \mathcal{R}^\star_{\mathcal{O}'_{\mathcal{E}}}.
-\]
-\end{proposition}
-\begin{proof}
-First, observe that decodability is preserved by $f$. By construction $\mathcal{O}'_{\mathcal{E}}(f(r)) = \mathcal{O}_{\mathcal{E}}(r)$, and, whenever defined,
-\[
-\delta_{\mathcal{O}'}(f(r)) = \delta_{\mathcal{O}}(f^{-1}(f(r))) = \delta_{\mathcal{O}}(r).
-\]
-Thus, $r$ is decodable under $\mathcal{O}_{\mathcal{E}}$ if and only if $f(r)$ is decodable under $\mathcal{O}'_{\mathcal{E}}$, and both reconstruct the same entity. Suppose that $r \in \mathcal{R}^\star_{\mathcal{O}_{\mathcal{E}}}$. Assume, for contradiction, that $f(r)$ is not minimal under $\mathcal{O}'_{\mathcal{E}}$. Then there exists a decodable representation $t \in \mathcal{B}^\ast$ such that $l(t) < l(f(r))$ and $\delta_{\mathcal{O}'}(t) = \delta_{\mathcal{O}'}(f(r))$. Let $s=f^{-1}(t)$. Since $f$ is a length-preserving bijection,
-\[
-l(s)=l(t)<l(f(r))=l(r).
-\]
-Moreover,
-\[
-\delta_{\mathcal{O}}(s) = \delta_{\mathcal{O}'}(t) =
-\delta_{\mathcal{O}'}(f(r)) = \delta_{\mathcal{O}}(r).
-\]
-Therefore, $s$ is a shorter decodable representation of the same entity as $r$, contradicting the minimality of $r$. Hence $f(r)$ is minimal under $\mathcal{O}'_{\mathcal{E}}$.
-
-Conversely, suppose that $f(r) \in \mathcal{R}^\star_{\mathcal{O}'_{\mathcal{E}}}$. If $r$ were not minimal under $\mathcal{O}_{\mathcal{E}}$, there would exist a decodable representation $s$ such that $l(s)<l(r)$ and $\delta_{\mathcal{O}}(s)=\delta_{\mathcal{O}}(r)$. By the properties of $f$, the representation $f(s)$ would satisfy $l(f(s))<l(f(r))$ and $\delta_{\mathcal{O}'}(f(s)) = \delta_{\mathcal{O}'}(f(r))$, contradicting the minimality of $f(r)$. Therefore,
-\[
-r \in \mathcal{R}^\star_{\mathcal{O}_{\mathcal{E}}}
-\quad\Longleftrightarrow\quad
-f(r) \in \mathcal{R}^\star_{\mathcal{O}'_{\mathcal{E}}}.
-\]
-\end{proof}
-
-This proposition shows that minimality is not tied to a particular binary coding, but only to the reconstruction structure induced by the oracle and to the relative lengths of equivalent encodings. In particular, any effective relabeling that preserves length leaves the class of minimal representations unchanged up to the induced bijection.
-
-Finally, it is useful to isolate the smallest amount of algorithmic information that any decodable representation of $e$ must contain. This quantity provides a lower bound on the irreducible descriptive complexity of the entity relative to the decodability criterion.
+An entity may admit multiple decodable representations under a given oracle, and these representations may differ substantially in their algorithmic complexity. We are interested in the smallest Kolmogorov complexity among all representations from which the oracle can reconstruct a particular entity.
 
 \begin{definition}
 \label{def:representational_complexity_floor}
-Let $e \in \mathcal{E}_{\mathcal O}^{\top}$ be an entity and $\mathcal{O}_\mathcal{E}$ be a representational oracle. We define the \emph{representational complexity floor} of $e$ given the oracle $\mathcal{O}_\mathcal{E}$ as
+Let $\mathcal O_{\mathcal E}$ be a representation oracle, and let $e\in\mathcal E_{\mathcal O}^{\top}$ be an oracle-knowable entity. We define the \emph{representational complexity floor} \index{Representational complexity floor} of $e$ relative to $\mathcal O$ as
 \[
-\kappa_e = \min_{r \in \mathcal{R}_{e}^{\top}} K(r).
+\kappa_e = \min_{r\in\mathcal R_{\mathcal O,e}^{\top}}K(r).
 \]
 \end{definition}
 
-The representational complexity floor measures the least Kolmogorov complexity among all decodable representations of $e$. In this sense, it captures the minimum amount of algorithmic information required to represent $e$.
+The minimum is well defined because $\mathcal R_{\mathcal O,e}^{\top}$ is nonempty and Kolmogorov complexity takes nonnegative integer values. When the oracle needs to be made explicit, we write $\kappa_{\mathcal O}(e)$.
 
-%
-% Section: Admissible Oracles and Knowability
-%
+The representational complexity floor measures the minimum algorithmic information required to specify a decodable representation of an entity under the selected oracle. It does not necessarily correspond to the length of the shortest decodable representation, since Kolmogorov complexity measures the length of the shortest program that generates a string, rather than the length of the string itself. In particular, a long representation containing regularities may have lower Kolmogorov complexity than a shorter representation containing algorithmically incompressible information.
 
-\section{Admissible Oracles and Knowability}
-\label{sec:admissible_oracles}
+The value of $\kappa_e$ depends on the selected representation oracle, since different oracles may accept different representations of the same entity. It should therefore not be interpreted as an intrinsic complexity
+of the entity itself. If one oracle accepts every representation of an entity accepted by another oracle, it cannot have a higher representational complexity floor.
 
-A representation oracle reconstructs entities by interpreting their representations. In general, the information required for reconstruction may be distributed between the representation and the oracle itself. For example, an oracle containing a dictionary of entities and their identifiers may reconstruct an entity from a short identifier because the information describing that entity is stored internally. Although mathematically valid, such an oracle may not be an appropriate reference when the objective is to determine how much information is conveyed by the representation.
-
-For this reason, we distinguish arbitrary representation oracles from \emph{admissible oracles}. Admissibility concerns the suitability of the oracle's interpretation rules, rather than their computational complexity.
-
-\begin{definition}
-\label{def:admissible_oracle}
-A representation oracle is said to be \emph{admissible}\index{Admissible oracle} if its reconstruction mechanism satisfies two conceptual requirements: it recognizes a single, coherent encoding style, and it does not incorporate entity-specific information that substitutes for information the representations are intended to convey. An admissible oracle may employ general interpretation rules of arbitrary complexity and may recognize multiple representations of the same entity.
-\end{definition}
-
-A single encoding style need not assign a unique representation to each entity. For instance, a structural encoding may permit components to be described in different orders. Conversely, recognizing only one representation per entity does not establish admissibility, since an oracle could reconstruct entities through an internal lookup table.
-
-\begin{example}
-Consider representations of chemical compounds. An oracle that reconstructs molecular structures from arbitrary identifiers by consulting an internal dictionary relies on information about individual compounds that is not present in the identifiers. By contrast, an oracle interpreting a structural encoding can reconstruct a compound from a representation specifying its atoms, bonds, and other relevant structural properties. Different valid representations may describe the same compound, yet all can be interpreted using the same general rules. This illustrates the distinction between entity-specific information and general interpretation mechanisms.
-\end{example}
-
-Admissibility is a conceptual requirement rather than a mathematically characterized property of the reconstruction function. Its interpretation depends on the entities under consideration and the chosen encoding conventions. In particular, neither the lengths of representations nor the computational complexity of the oracle determine its admissibility.
-
-% Subsection: Knowable and Unknowable Entities
-
-\subsection*{Knowable and Unknowable Entities}
-\label{sec:unknowable_entities}
-
-In Section~\ref{sec:decodable_representations}, we introduced the notion of an \emph{oracle-knowable entity}. An entity is oracle knowable if it can be reconstructed from at least one finite representation by a specified oracle.
-
-We now extend this notion beyond individual oracles. An entity is considered knowable if it can be reconstructed using at least one admissible representation oracle. This excludes arbitrary reconstruction mechanisms that merely retrieve information about particular entities from internal storage, without requiring that information to be conveyed by their representations.
-
-\begin{definition}
-\label{def:knowable_entity}
-Let $\mathfrak{O}_{\mathcal{E}}^{\mathrm{adm}}$ denote the collection of admissible representation oracles over $\mathcal{E}$. The set of \emph{knowable entities}\index{Knowable entity} is defined as
+\begin{proposition}
+\label{prop:representational_floor_monotonicity}
+Let $\mathcal O_1$ and $\mathcal O_2$ be two representation oracles over the same
+set of entities $\mathcal E$, and let $e\in\mathcal E$ satisfy $\varnothing\neq \mathcal R_{\mathcal O_1,e}^{\top} \subseteq \mathcal R_{\mathcal O_2,e}^{\top}$. Then
 \[
-\mathcal{E}^{\top} = \bigcup_{\mathcal{O}\in \mathfrak{O}_{\mathcal{E}}^{\mathrm{adm}}}
-\mathcal{E}_{\mathcal{O}}^{\top}.
+\kappa_{\mathcal O_2}(e) \leq \kappa_{\mathcal O_1}(e).
 \]
-The set of \emph{unknowable entities}\index{Unknowable entity} is defined as
+\end{proposition}
+\begin{proof}
+Since $\mathcal R_{\mathcal O_1,e}^{\top} \subseteq \mathcal R_{\mathcal O_2,e}^{\top}$, minimizing Kolmogorov complexity over the larger set cannot yield a greater value. Therefore,
 \[
-\mathcal{E}^{\bot} = \mathcal{E}\setminus\mathcal{E}^{\top}.
+\min_{r\in\mathcal R_{\mathcal O_2,e}^{\top}}K(r) \leq \min_{r\in\mathcal R_{\mathcal O_1,e}^{\top}}K(r),
 \]
-\end{definition}
+which establishes the result.
+\end{proof}
 
-Thus, an entity is knowable if at least one admissible oracle can reconstruct it from a finite representation. An entity is unknowable if no admissible oracle can do so. By construction, $\mathcal{E}^{\top}$ and $\mathcal{E}^{\bot}$ form a partition of $\mathcal{E}$.
-
-Because every representation is a finite binary string, each individual oracle can reconstruct at most countably many distinct entities. Consequently, if the collection of admissible oracles is countable, the set $\mathcal{E}^{\top}$ is also countable. Under this additional assumption, an uncountable set of entities necessarily contains unknowable entities. However, admissibility alone does not imply that the collection of admissible oracles is countable.
-
-The distinction between knowable and unknowable entities must be understood relative to the adopted criteria of admissibility. Because these criteria are conceptually specified, the theory does not claim that knowability is independent of all choices of representation conventions. The sets $\mathcal{E}^{\top}$ and $\mathcal{E}^{\bot}$ are mathematically well-defined once the collection of admissible oracles has been fixed.
-
-Finally, knowability must be distinguished from the knowledge currently available. An entity may be knowable even though no representation of it has yet been discovered. Scientific inquiry may progressively identify new representations and thereby expand established knowledge, without changing the underlying set of knowable entities. Conversely, the failure to discover a representation does not establish that an entity is unknowable.
+This proposition shows that allowing additional decodable representations can only decrease, or leave unchanged, the representational complexity floor. However, a lower floor does not necessarily indicate a better representation convention. For example, an oracle might reconstruct a complex entity from a short identifier by relying on substantial information stored internally. Such an oracle could have a very low representational complexity floor, even though the representation itself conveys little information about the entity. Consequently, minimizing $\kappa_e$ over arbitrary representation oracles is not, by itself, a meaningful scientific objective. In the following section on admissible representations, we will introduce the admissible representational complexity floor $\bar\kappa_e$, obtained by restricting the minimization to a set admissible representations.
 
 %
-% Section: Admissible represetntations
+% Section: Admissible Representations
 %
 
 \section{Admissible Representations}
 \label{sec:admissible_representations}
 
-Minimal representations are the shortest strings from which a given representation oracle can reconstruct an entity. They are therefore useful in the theoretical study of representation length and optimality. In scientific practice, however, the shortest representation is seldom the most useful one. Empirical representations may contain repeated measurements, correlated variables, alternative views, or information introduced for error detection and verification. Such redundancy can improve robustness and support statistical estimation without necessarily changing the entity represented.
+A representation oracle determines which finite binary strings can reconstruct entities. However, the fact that a representation allows an oracle to reconstruct an entity does not necessarily make that representation suitable for scientific investigation. In particular, a representation may contain information that is unrelated to the entity, even though its presence does not prevent reconstruction. Such information may introduce irrelevant patterns into subsequent analysis and complicate the development of scientific descriptions.
 
-A different concern is the presence of information that can be removed without affecting reconstruction and that is not recoverable from what remains. Such information may introduce irrelevant patterns into subsequent analysis. The notion of \emph{admissible representation} introduced below provides a deletion-based criterion for excluding certain instances of this kind of extraneous information. It does not require representations to be minimal and does not claim to identify every form of semantic irrelevance.
+Ideally, a representation should contain the information necessary to reconstruct its corresponding entity, without incorporating substantial information unrelated to it. This does not mean that representations should contain no redundancy. Repeated measurements, correlated variables, alternative views, and error-correction information may improve robustness, facilitate statistical estimation, or support the construction of scientific models. Such information may therefore be useful even when it is not strictly necessary for reconstruction.
 
-Admissibility of a representation must be distinguished from admissibility of its oracle, introduced in Section~\ref{sec:admissible_oracles}. An \emph{admissible oracle} is selected according to conceptual requirements concerning its encoding style and the absence of inappropriate entity-specific knowledge. By contrast, the admissibility of a \emph{representation} is defined mathematically relative to a fixed oracle. All definitions and propositions in this section apply to arbitrary representation oracles. For scientific applications, the selected reconstruction oracle should also satisfy the conceptual requirements of oracle admissibility.
+We refer to representations satisfying this ideal as \emph{admissible representations}\index{Admissible representation}. Admissibility concerns the informational adequacy of a representation relative to its entity. It must be distinguished from the methodological preferences concerning representation oracles discussed in Section~\ref{sec:representation_oracle}, namely avoiding unnecessary entity-specific information within the oracle and adopting a coherent representation style. Those preferences concern how representations are interpreted, whereas admissibility concerns the information conveyed by individual representations.
 
-Fix a reference universal machine for Kolmogorov complexity and a nonnegative constant threshold $\tau$. The threshold is intended to distinguish informational contributions regarded as nontrivial from small, fixed amounts of information. The resulting classification depends on this choice, as well as on the selected reconstruction oracle.
+A general mathematical characterization of admissibility is not available within the present framework. In particular, the reconstruction function alone does not necessarily determine whether information contained in a representation is genuinely relevant to the entity, nor whether apparently unnecessary information serves a useful scientific purpose.
 
-\begin{definition}
-\label{def:admissible_representation}
-Let $\mathcal O_{\mathcal E}$ be a representation oracle with reconstruction function $\delta_{\mathcal O}$. A decodable representation $r\in\mathcal R^\top_{\mathcal O}$ is said to be \emph{admissible}\index{Admissible representation} (at threshold $\tau$) if
-\[
-\nexists s\sqsubset r\;\Bigl( K(s)>\tau \;\land\; K(s\mid r\setminus s)>\tau \;\land\;
-\delta_{\mathcal O}(r\setminus s)=\delta_{\mathcal O}(r) \Bigr).
-\]
-Here $s\sqsubset r$ denotes a nonempty occurrence of a substring of $r$, and $r\setminus s$ is the string obtained by deleting that occurrence. If the same substring occurs at several positions, each occurrence is considered separately.
-\end{definition}
-
-Thus, a representation fails the criterion when some nonempty substring can be deleted while preserving the reconstructed entity, and the deleted substring has both nontrivial Kolmogorov complexity and nontrivial conditional complexity given the remainder. The latter condition means that the deleted information is not recoverable from the remaining string within the chosen threshold; it does not assert that the two strings are statistically or algorithmically independent.
-
-The criterion permits some forms of redundancy. For example, if a representation contains a repeated component or a checksum computable from the remaining data, deleting that component may preserve reconstruction while leaving only a small conditional complexity. Such a deletion does not, by itself, establish inadmissibility. Other deletions must still be considered, and the result depends on the interpretation rules of the oracle.
+We therefore introduce admissible representations as primitive sets of the theory. Their intended meaning is specified by the preceding considerations, while their membership is not determined by a universal mathematical criterion.
 
 \begin{definition}
 \label{def:admissible_representation_sets}
-For a fixed oracle $\mathcal O$, the \emph{set of admissible representations}\index{Admissible representations!set} is
+Let $\mathcal O_{\mathcal E}$ be a representation oracle with reconstruction function $\delta_{\mathcal O}$. We denote by
 \[
-\bar{\mathcal R}_{\mathcal O} = \{r\in\mathcal R^\top_{\mathcal O}:r\text{ is admissible}\}.
+\bar{\mathcal R}_{\mathcal O} \subseteq \mathcal R^\top_{\mathcal O}
 \]
-For an entity $e\in\mathcal E$, the \emph{set of admissible representations of $e$} is
+a designated \emph{set of admissible representations} \index{Admissible representations!set} relative to the oracle $\mathcal O$. For an entity $e\in\mathcal E$, the \emph{set of admissible representations of $e$} is
 \[
-\bar{\mathcal R}_{\mathcal O,e} = \{r\in\bar{\mathcal R}_{\mathcal O}:\delta_{\mathcal O}(r)=e\}.
+\bar{\mathcal R}_{\mathcal O,e} = \bigl\{ r\in\bar{\mathcal R}_{\mathcal O} : \delta_{\mathcal O}(r)=e \bigr\}.
 \]
 \end{definition}
 
-The following relationship shows that the admissibility criterion does not exclude any minimal representation.
+By construction, every admissible representation is decodable. Consequently $\bar{\mathcal R}_{\mathcal O,e} \subseteq \mathcal R^\top_{\mathcal O,e}$. The converse inclusion is not assumed. A decodable representation may contain information unrelated to its entity and therefore fail to satisfy the intended requirements of admissibility.
 
-\begin{proposition}
-\label{prop:minimal_representations_admissible}
-For every oracle-knowable entity $e$,
+\begin{notation}
+When the oracle is clear from the context, we write $\bar{\mathcal R}_{\mathcal E}$ and $\bar{\mathcal R}_e$, or simply $\bar{\mathcal R}$ when no ambiguity arises.
+\end{notation}
+
+The designated admissible sets constitute part of the specification of the representational framework. They are not necessarily known or accessible to researchers, and the theory does not assume that their elements can be enumerated or that membership can be decided computationally. Furthermore, the existence of a decodable representation does not, by itself, guarantee the existence of an admissible representation. For an entity $e$ to serve as a target of the subsequent theory of extended representations and miscoding, we require $\bar{\mathcal R}_{\mathcal O,e} \neq \varnothing$. Thus, an entity may be reconstructible by a particular oracle without necessarily admitting a representation satisfying the designated admissibility requirements. The distinction between knowable and unknowable entities must therefore take account of the existence of admissible representations.
+
+\begin{example}
+\label{ex:admissible_spectra}
+Consider a research domain consisting of experimental spectra recorded at a fixed set of wavelengths. A representation may encode the measured intensities at those wavelengths, together with repeated measurements used to estimate observational uncertainty. Although some of this information may be redundant, it can contribute to the reliability of the scientific analysis and may therefore be compatible with admissibility. By contrast, suppose that the representation also contains arbitrary identifiers or unrelated diagnostic records that do not characterize the spectra and serve no purpose in the investigation. Such information would not normally be regarded as part of an adequate representation of the spectral entities.
+\end{example}
+
+Admissible representations provide the theoretical reference for evaluating the quality of representations developed during scientific inquiry. In particular, an incomplete or inaccurate representation may still contain useful information about an entity, even when it does not belong to the corresponding admissible set. This possibility motivates the concept of extended representation, introduced in Section \ref{sec:extended_representations}.
+
+% Susbsection: Knowable and Unknowable Entities
+
+\subsection*{Knowable and Unknowable Entities}
+
+The set of oracle-knowable entities $\mathcal E^\top_{\mathcal O}$, introduced in Definition~\ref{def:knowable_entity}, contains all entities that can be reconstructed from at least one finite representation under a particular oracle $\mathcal O$. However, oracle knowability does not guarantee that the corresponding representations are admissible. An oracle may, for example, reconstruct an entity using information stored internally, even when its representation contains little information about that entity. Moreover, defining knowability as the union of the oracle-knowable sets over all possible oracles would make every entity knowable, since an oracle could always be constructed to associate a particular binary string with any given entity. To obtain a more meaningful distinction between knowable and unknowable entities, we therefore require the existence of at least one admissible representation under some oracle, rather than merely the existence of a decodable representation.
+
+\begin{definition}
+\label{def:knowable_entities}
+Given a set of entities $\mathcal E$, we define the \emph{set of knowable entities}\index{Knowable entities} as
 \[
-\mathcal R^\star_{\mathcal O,e} \subseteq \bar{\mathcal R}_{\mathcal O,e} \subseteq
-\mathcal R^\top_{\mathcal O,e}.
+\mathcal E^\top = \left\{ e\in\mathcal E: \exists\mathcal O\in\mathfrak O_{\mathcal E}
+\text{ such that } \bar{\mathcal R}_{\mathcal O,e}\ne\varnothing \right\}.
 \]
-In particular, $\bar{\mathcal R}_{\mathcal O,e}$ is nonempty.
-\end{proposition}
-\begin{proof}
-The second inclusion follows from the definition of admissibility. For the first, let $r\in\mathcal R^\star_{\mathcal O,e}$ and suppose that $r$ is not admissible. Then some nonempty occurrence $s\sqsubset r$ satisfies
+The \emph{set of unknowable entities} \index{Unknowable entities} is
 \[
-\delta_{\mathcal O}(r\setminus s)=\delta_{\mathcal O}(r)=e.
+\mathcal E^\bot = \mathcal E\setminus\mathcal E^\top.
 \]
-Since $s$ is nonempty, $\ell(r\setminus s)<\ell(r)$. Hence $r\setminus s$ is a shorter decodable representation of $e$, contradicting the minimality of $r$. Therefore every minimal representation is admissible. Since every oracle-knowable entity has at least one minimal representation, the admissible set is nonempty.
-\end{proof}
+\end{definition}
 
-The converse does not hold in general. A representation may be longer than a shortest representation of the same entity and still satisfy the admissibility criterion. In particular, semantically removable components whose complexity or conditional complexity does not exceed $\tau$ do not witness inadmissibility. Admissibility therefore allows some redundancy, although it does not guarantee that every redundant encoding is admissible.
+Thus, an entity is knowable if it admits at least one admissible representation under some representation oracle. Otherwise, it is unknowable. Since admissibility is introduced as a primitive concept, knowability depends on the designated admissible representation sets. In particular, oracle-relative decodability alone does not establish knowability.
 
-Admissibility is also oracle-dependent. To see this, choose a string $x$ satisfying $K(x)>\tau$ and $K(x\mid 1)>\tau$, and let $r=x1$. Consider two oracles over a common entity set containing $e$. Let $\mathcal O_1$ decode exactly $r$ and $1$ as $e$, while $\mathcal O_2$ decodes only $r$ as $e$. Under $\mathcal O_1$, deleting the occurrence $x$ from $r$ leaves $1$, which still decodes to $e$; thus $r$ is inadmissible. Under $\mathcal O_2$, deleting any nonempty substring of $r$ leaves a string outside the domain of its reconstruction function; thus $r$ is admissible. Consequently, admissibility is not a property of the binary string alone.
+By construction, the sets of knowable and unknowable entities form a partition of $\mathcal E$: $\mathcal E^\top\cup\mathcal E^\bot=\mathcal E$ and $\mathcal E^\top\cap\mathcal E^\bot=\varnothing$. Although each individual oracle reconstructs at most countably many entities, the set $\mathcal E^\top$ need not be countable, since different entities may admit admissible representations under different oracles. Consequently, the countability restriction for individual oracles does not, by itself, establish the existence of globally unknowable entities.
 
-There is an important limitation to this deletion-based definition. A substring may be semantically irrelevant even though its deletion produces a string that the oracle cannot decode. For instance, suppose an encoding requires strings of exactly $2n$ bits and the oracle reconstructs an entity solely from the first $n$ bits, ignoring the last $n$ bits. The ignored bits may contain substantial information unrelated to the entity, yet deleting them produces a string of an invalid length. Indeed, every nonempty deletion is invalid under this encoding rule, so the representation satisfies the stated admissibility criterion. Accordingly, the absence of a deletion witness should not be interpreted as proof that a representation contains no irrelevant information whatsoever.
-
-For applications to scientific data, admissibility is therefore best understood as an oracle-relative screening criterion for particular kinds of semantically removable information. It can exclude some extraneous content while permitting certain useful redundancies, but it is not a complete semantic test of relevance.
+% Subsection: Admissible Representational Complexity Floor
 
 \subsection*{Admissible Representational Complexity Floor}
 
-The representational complexity floor $\kappa_e$, introduced in Definition~\ref{def:representational_complexity_floor}, is the minimum Kolmogorov complexity among all decodable representations of an entity $e$, relative to a fixed oracle. We now define the analogous quantity when the minimization is restricted to admissible representations. This provides an additional reference for the study of deficiency and miscoding in Chapter~\ref{chap:Miscoding}.
+The representational complexity floor $\kappa_e$, introduced in Definition~\ref{def:representational_complexity_floor}, is the minimum Kolmogorov complexity among all decodable representations of an entity $e$, relative to a fixed oracle. We now introduce the analogous quantity when minimization is restricted to admissible representations. This provides a reference for the study of deficiency and miscoding in Chapter~\ref{chap:Miscoding}.
 
 \begin{definition}
 \label{def:admissible_complexity_floor}
-Let $e\in\mathcal E^\top_{\mathcal O}$ be an oracle-knowable entity and fix a representation oracle $\mathcal O$. The \emph{admissible representational complexity floor}\index{Admissible representational complexity floor} of $e$ is
+Let $e\in\mathcal E$ be an entity admitting at least one admissible representation under a fixed representation oracle $\mathcal O$. We define the \emph{admissible representational complexity floor}\index{Admissible representational complexity floor} of $e$ as
 \[
 \bar\kappa_e = \min_{r\in\bar{\mathcal R}_{\mathcal O,e}}K(r).
 \]
-The oracle and threshold $\tau$ are understood to be fixed.
 \end{definition}
 
-The minimum is well defined because $\bar{\mathcal R}_{\mathcal O,e}$ is nonempty and Kolmogorov complexity takes nonnegative integer values. The following proposition combines the basic bounds relating the admissible floor to unrestricted decodability and minimum representation length.
+The minimum is well defined because $\bar{\mathcal R}_{\mathcal O,e}$ is nonempty and Kolmogorov complexity takes nonnegative integer values.
+
+The following proposition establishes the relationship between the unrestricted and admissible representational complexity floors.
 
 \begin{proposition}
 \label{prop:complexity_floors_order}
-Let $e\in\mathcal E^\top_{\mathcal O}$, and let
+Let $e\in\mathcal E$ be an entity admitting at least one admissible representation under a fixed oracle $\mathcal O$. Then
 \[
-L_{\mathcal O}(e)
-=
-\min_{r\in\mathcal R^\top_{\mathcal O,e}}\ell(r).
+\kappa_e\leq\bar\kappa_e.
 \]
-Then
-\[
-\kappa_e
-\leq
-\bar\kappa_e
-\leq
-\min_{r^\star\in\mathcal R^\star_{\mathcal O,e}}K(r^\star)
-\leq
-L_{\mathcal O}(e)+O(1),
-\]
-where the final bound uses the Kolmogorov-complexity convention adopted in this book.
 \end{proposition}
-
 \begin{proof}
-By Proposition~\ref{prop:minimal_representations_admissible},
+By the definition of admissible representations $\bar{\mathcal R}_{\mathcal O,e} \subseteq \mathcal R^\top_{\mathcal O,e}$. Both sets are nonempty. Therefore, minimizing Kolmogorov complexity over the subset of admissible representations cannot yield a smaller value than minimizing over all decodable representations:
 \[
-\mathcal R^\star_{\mathcal O,e}
-\subseteq
-\bar{\mathcal R}_{\mathcal O,e}
-\subseteq
-\mathcal R^\top_{\mathcal O,e}.
+\min_{r\in\mathcal R^\top_{\mathcal O,e}}K(r) \leq \min_{r\in\bar{\mathcal R}_{\mathcal O,e}}K(r).
 \]
-Taking minima of $K$ over these nonempty sets, with the order of inclusion reversed, gives
-\[
-\min_{r\in\mathcal R^\top_{\mathcal O,e}}K(r)
-\leq
-\min_{r\in\bar{\mathcal R}_{\mathcal O,e}}K(r)
-\leq
-\min_{r^\star\in\mathcal R^\star_{\mathcal O,e}}K(r^\star).
-\]
-The first two minima are $\kappa_e$ and $\bar\kappa_e$, respectively. Finally, every $r^\star\in\mathcal R^\star_{\mathcal O,e}$ has length $L_{\mathcal O}(e)$, and the bound $K(r^\star)\leq\ell(r^\star)+O(1)$ yields the final inequality.
+By the definitions of the two complexity floors $\kappa_e\leq\bar\kappa_e$.
 \end{proof}
 
-Thus, restricting the minimization to admissible representations cannot lower the representational complexity floor. The two floors coincide if and only if some admissible representation attains the minimum Kolmogorov complexity among all decodable representations of the entity. They need not coincide in general, because minimum string length and minimum Kolmogorov complexity are different optimization criteria.
+Thus, restricting the minimization to admissible representations cannot decrease the representational complexity floor. The two floors coincide if and only if at least one admissible representation attains the minimum Kolmogorov complexity among all decodable representations of the entity. More generally, the inequality may be strict, because a representation with low Kolmogorov complexity is not necessarily adequate for scientific investigation.
 
-Like $\kappa_e$, the admissible floor $\bar\kappa_e$ is relative to the selected oracle, and it additionally depends on the threshold $\tau$. It measures a property of the available encodings under those choices, not an oracle-independent complexity of the entity itself.
+Like $\kappa_e$, the admissible complexity floor $\bar\kappa_e$ depends on the selected oracle. It also depends on the designated set of admissible representations. It therefore measures a property of the representational framework, rather than an oracle-independent complexity of the entity. This distinction is important because the admissible complexity floor provides a reference scale for evaluating the amount of information required to obtain adequate representations of an entity.
 
 %
 % Section: Extended Representations
@@ -763,7 +567,7 @@ For a fixed oracle $\mathcal O_{\mathcal E}$, the \emph{set of extended represen
 When the oracle and entity set are clear from the context, we write $\mathcal R$.
 \end{definition}
 
-The set $\mathcal R_{\mathcal O,\mathcal E}$ is a subset of $\mathcal B^\ast$ and is therefore countable. This does not imply that its membership is decidable or that it can be effectively enumerated. The definition involves an oracle's reconstruction function and Kolmogorov complexity, neither of which supplies a general effective membership test. Particular choices of oracle and encoding scheme may nevertheless yield computable or effectively enumerable sets.
+The set $\mathcal R_{\mathcal O,\mathcal E}$ is a subset of $\mathcal B^\ast$ and is therefore countable. This does not imply that its membership is decidable or that it can be enumerated. The definition involves an oracle's reconstruction function and Kolmogorov complexity, neither of which supplies a general effective membership test. Particular choices of oracle and encoding scheme may nevertheless yield computable or effectively enumerable sets.
 
 Strings outside $\mathcal R_{\mathcal O,\mathcal E}$ are not associated with any entity by the adopted criterion. They may be regarded as \emph{targetless candidate representations}\index{Targetless representations} in the sense discussed in Section~\ref{sec:scientific_representation}. Their exclusion does not establish that they contain no information about any entity: they may fail the threshold, or the selected oracle may lack a suitable decodable reference representation.
 
@@ -772,7 +576,6 @@ The extended-representation construction does not associate strings with entitie
 %
 % Section: Effective Representations
 %
-
 
 \section{Effective Representations}
 \label{sec:effective_representations}
@@ -796,7 +599,7 @@ denote the set of \emph{effective representations}\index{Effective representatio
 
 When the entity set and scientific context are clear, we write $\hat{\mathcal R}$ for $\hat{\mathcal R}_{\mathcal E}$. The sets $\hat{\mathcal R}_e$ need not be disjoint: the same string may be attributed to different entities or competing explanatory targets.
 
-Effective representations are not another level in the hierarchy of minimal, admissible, decodable, and extended representations. For a fixed oracle $\mathcal O$, neither
+Effective representations are not another level in the hierarchy of admissible, decodable, and extended representations. For a fixed oracle $\mathcal O$, neither
 \[
 \hat{\mathcal R}_e\subseteq\mathcal R_{\mathcal O,e}
 \qquad\text{nor}\qquad
@@ -903,7 +706,6 @@ The set of indices $u\leq t_1$ is contained in the set of indices $u\leq t_2$. H
 
 This monotonicity follows from retaining past associations, not from a law of scientific progress. The growth of the cumulative sets measures the scope of historical exploration; it does not imply that representations have become more accurate or that nescience has decreased. Comparing the quality of representations or scientific theories at different stages requires additional measures, including those introduced in Chapter~\ref{chap:Miscoding}.
 
-
 %
 % Section: Joint Representations
 %
@@ -911,7 +713,7 @@ This monotonicity follows from retaining past associations, not from a law of sc
 \section{Joint Representations}
 \label{sec:joint_representations}
 
-The set of extended representations $\mathcal{R}_e$ of an entity $e\in\mathcal{E}$ contains strings that carry non-trivial algorithmic information about the entity, without necessarily providing sufficient information for its complete reconstruction. Different extended representations may capture different aspects of the same entity, and transformations of these representations may preserve, eliminate, or introduce information relevant to it. This motivates the study of three elementary operations on representations: \emph{augmentation}, which adds information to an existing representation; \emph{reduction}, which removes part of a representation; and \emph{joint representation}, which combines representations of one or several entities. The purpose of this section is to establish how transformations of representations affect the algorithmic information available about the entities under investigation. Their effects on deficiency, surplus, and miscoding will be examined in Chapter~\ref{chap:Miscoding}.
+The set of extended representations $\mathcal{R}_e$ of an entity $e\in\mathcal{E}$ contains strings that carry non-trivial algorithmic information about the entity, without necessarily providing sufficient information for its complete reconstruction. Different extended representations may capture different aspects of the same entity, and transformations of these representations may preserve, eliminate, or introduce information relevant to it. This motivates the study of three elementary operations on representations: \emph{augmentation}, which adds information to an existing representation; \emph{reduction}, which removes part of a representation; and \emph{joint representation}, which combines representations of one or several entities. The purpose of this section is to establish how transformations of representations affect the algorithmic information available about the entities. Their effects on the metrics of deficiency, surplus, and miscoding will be examined in Chapter~\ref{chap:Miscoding}.
 
 % Subsection: Operation of Augmentation
 
@@ -966,15 +768,13 @@ where the constant may depend on $g$ and the reference universal machine, but no
 \begin{proof}
 Because $g$ is fixed and computable, a fixed procedure can first obtain $g(rs)$ from $rs$ and then execute a shortest conditional description of $\bar r$ given that output. Hence
 \[
-K(\bar r\mid rs)
-\leq K(\bar r\mid g(rs))+O(1)
-=K(\bar r\mid r)+O(1).
+K(\bar r\mid rs) \leq K(\bar r\mid g(rs))+O(1)=K(\bar r\mid r)+O(1).
 \]
 \end{proof}
 
 The hypothesis holds, for example, when a fixed encoding convention makes the boundary between the original representation and its augmentation computably recoverable. A self-delimiting original representation or an explicitly structured record can provide such a convention; ordinary concatenation alone does not.
 
-Augmentation does not guarantee a strict improvement. The additional string may repeat information already available in $r$ or may be irrelevant to the entity. Conversely, when it supplies information missing from the original string, the augmentation may reduce the conditional complexity of an admissible reference encoding.
+Augmentation does not guarantee a strict improvement. The additional string may repeat information already available in $r$ or may be irrelevant to represent the entity. Conversely, when it supplies information missing from the original string, the augmentation may reduce the conditional complexity of an admissible reference encoding.
 
 \begin{example}
 Consider an entity $e$ corresponding to the motion of a physical system, and let $r\in\mathcal R_e$ contain measurements of its position and velocity over time. Suppose the augmentation string $s$ contains additional measurements of the forces acting on the system. The concatenated string $rs$ combines the original observations with the additional measurements. If the forces provide information relevant to reconstructing an admissible reference representation of the system's motion, the augmentation may reduce the remaining information required for that reconstruction. If the additional measurements are redundant or unrelated to the system, however, they need not improve the representation.
@@ -1030,7 +830,7 @@ If $K(s\mid r)$ is bounded by a fixed constant, then both $K(s\mid r)$ and $\log
 The corollary gives a sufficient condition for reduction to preserve information about an admissible reference encoding up to constant overhead. It is not a necessary condition: a removed suffix may be difficult to reconstruct from $r$ yet contain little information relevant to reconstructing $\bar r$. Conversely, reduction may remove substantial information while leaving a string that still qualifies as an extended representation.
 
 \begin{example}
-Let $e\in\mathcal{E}$ admit an admissible representation $\bar r=xy$, where $x$ and $y$ are algorithmically independent, incompressible binary strings of length $n$. Consider the extended representation $xy$, and remove the suffix $y$ to obtain the reduced string $x$. Before reduction,
+Let $e\in\mathcal{E}$ admit an admissible representation $\bar r=xy$, where $x$ and $y$ are algorithmically independent and incompressible binary strings of length $n$. Consider the extended representation $xy$, and remove the suffix $y$ to obtain the reduced string $x$. Before reduction,
 \[
 K(xy\mid xy)=O(1).
 \]
@@ -1170,7 +970,7 @@ and
 \[
 K(\bar r\mid rs)\leq K(\bar r\mid s)+O(\log(\ell(s)+2)).
 \]
-Since $\ell(r),\ell(s)\leq\ell(rs)$, both overheads are bounded by $O(\log(\ell(rs)+2))$. Taking the smaller upper bound establishes the result.
+Since $\ell(r),\ell(s)\leq\ell(rs)$, both overheads are bounded by the quantity $O(\log(\ell(rs)+2))$. Taking the smaller upper bound establishes the result.
 \end{proof}
 
 Thus, intra-entity joining preserves, up to logarithmic overhead, the information supplied by the more informative component relative to any fixed admissible reference encoding. A strict improvement is not guaranteed: if the two components convey essentially the same information, their concatenation may add little. If they convey complementary information, the joint string may require substantially fewer additional bits to reconstruct the reference encoding than either component alone.
@@ -1216,7 +1016,7 @@ xy\in\mathcal{R}_{e_3}.
 By comparison, the information gain relative to $z$ from either component alone is at most $O(\log n)$. Thus, the joint representation provides substantially more algorithmic information about this admissible reference encoding than either component individually. This does not establish that $x$ or $y$ lies outside $\mathcal{R}_{e_3}$: either string might satisfy the threshold criterion, possibly through another admissible reference encoding of $e_3$.
 \end{example}
 
-The example demonstrates that information available from a joint representation need not be substantially available from either component separately. A computable relationship between the components can make information about an additional entity accessible from their combination.
+The previous example demonstrates that information available from a joint representation need not be substantially available from either component separately. A computable relationship between the components can make information about an additional entity accessible from their combination.
 
 Inter-entity joining does not, however, guarantee that the joint string is an extended representation of an additional entity. It may contain only redundant information or remain informative solely about the original entities. It may also improve a representation of one of those entities by incorporating information associated with the other. Its potential role in the discovery of previously unrecognized entities will be examined in the later applications of the theory.
 
@@ -1396,4 +1196,10 @@ Thus, two changes should be distinguished: the cumulative expansion of entities 
 
 \section*{References}
 
-For more information about Russell's paradox, Cantor's theorem, and universal sets, refer, for example, to \cite{jech2013set}. This book also covers the Zermelo–Fraenkel system of axioms, including the Axiom of Choice. The idea of using a function to assign to each symbol and well-formed formula of a formal language a unique natural number (called a Gödel number) was introduced by Kurt Gödel in his proof of the incompleteness theorems \cite{godel1931formal}. A detailed discussion of the Berry paradox from the perspective of computability can be found in \cite{chaitin1995berry}. For a review of the problem of representation in Kolmogorov complexity, as well as a detailed account of the implications of Kolmogorov complexity being defined only up to an additive constant, see \cite{li2013introduction}. That oracle machines are not mechanical was originally stated by Turing when he introduced the concept of the oracle machine in \cite{turing1939systems}. For a comprehensive review of oracle Turing machines, refer to \cite{robivc2015foundations}.
+The idea of assigning a unique natural number, called a Gödel number, to each symbol and well-formed formula of a formal language was introduced by Kurt Gödel in his proof of the incompleteness theorems \cite{godel1931formal}. This technique, known as Gödel numbering, made it possible to encode syntactic properties of formal systems as statements about natural numbers, establishing a fundamental connection between arithmetic and metamathematics.
+
+A detailed discussion of the Berry paradox from the perspective of computability can be found in \cite{chaitin1995berry}. The paradox illustrates the difficulties arising from informal notions of definability and description length, motivating the use of precise computational definitions.
+
+For a review of the problem of representation in Kolmogorov complexity, as well as a detailed account of the implications of Kolmogorov complexity being defined only up to an additive constant, see \cite{li2013introduction}.
+
+That oracle machines are not mechanical was originally stated by Turing when he introduced the concept of the oracle machine in \cite{turing1939systems}. This distinction allows oracle machines to be used as theoretical devices for investigating computations that depend on information not obtainable through ordinary mechanical procedures.

@@ -528,26 +528,60 @@ For $e\notin\mathcal E^\top_{\mathcal O}$, we set $\mathcal R_{\mathcal O,e}=\va
 
 The first term ensures that every string from which the oracle reconstructs $e$ is a representation of $e$, whether or not the string is admissible. The second term admits strings that may not be decodable, but that reduce the Kolmogorov complexity of at least one admissible representation of $e$ by more than $\lambda$. Such a string may be incomplete, inaccurate, or otherwise unsuitable for reconstruction.
 
-The complexity condition measures information shared with a \emph{reference encoding}, not necessarily information about the entity itself. In particular, an admissible representation may still contain semantically irrelevant information that the deletion-based admissibility test fails to detect. A candidate string could share that information without conveying anything relevant about the entity. Consequently, the definition provides an oracle-relative algorithmic criterion for association, not a complete mathematical characterization of semantic relevance. Membership also depends on the selected universal machine and threshold.
+The complexity condition establishes that a candidate representation shares a nontrivial amount of algorithmic information with at least one admissible representation of the entity. However, the shared information does not necessarily concern the entity itself. For example, the two strings may share information about their encoding conventions without sharing meaningful information about the entity being represented. Consequently, the condition establishes an algorithmic association between representations, but does not guarantee that the candidate contains scientifically relevant information about the entity. Furthermore, membership depends on the selected universal machine and the information-gain threshold.
 
-The resulting hierarchy extends the relationships established in the preceding sections.
+The resulting hierarchy establishes the relationships between admissible, decodable, and extended representations.
 
 \begin{proposition}
 \label{prop:extended_representation_inclusions}
-For every $e\in\mathcal E^\top_{\mathcal O}$,
+For every entity $e\in\mathcal E$ and representation oracle $\mathcal O_{\mathcal E}$,
 \[
-\mathcal R^\star_{\mathcal O,e} \subseteq \bar{\mathcal R}_{\mathcal O,e}
-\subseteq \mathcal R^\top_{\mathcal O,e} \subseteq \mathcal R_{\mathcal O,e}.
+\bar{\mathcal R}_{\mathcal O,e} \subseteq \mathcal R^\top_{\mathcal O,e} \subseteq \mathcal R_{\mathcal O,e}.
 \]
 \end{proposition}
 
 \begin{proof}
-The first two inclusions follow from the definition and basic properties of admissible representations. The last inclusion follows directly from the definition of extended representations, which explicitly includes every decodable representation of $e$.
+The first inclusion follows from the definition of admissible representations, which requires every admissible representation of $e$ to be decodable by the oracle $\mathcal O$. The second inclusion follows from the definition of extended representations, which explicitly includes every decodable representation of $e$.
 \end{proof}
 
+Thus, every admissible representation is decodable, and every decodable representation is extended. The converse inclusions do not necessarily hold: an extended representation may contain only partial information about an entity, while a decodable representation need not be admissible.
+
 \begin{example}
+\label{ex:extended_mars_orbit}
 Consider the orbital motion of Mars as an entity of scientific investigation. Historical astronomical tables, including those developed in the Ptolemaic tradition, and the more precise observations subsequently gathered by Tycho Brahe provide partial and potentially inaccurate information about planetary motion. Such records illustrate the intended role of extended representations: they may contribute to the study of an entity without permitting its complete reconstruction. Establishing their formal membership in $\mathcal R_{\mathcal O,e}$ would nevertheless require a specified oracle, an admissible reference representation, and verification of the complexity condition.
 \end{example}
+
+A fundamental property of extended representations concerns the effect of computable transformations. Processing a representation may change its encoding or structure, but it cannot increase the algorithmic information shared with an admissible representation by more than a fixed additive constant. The following proposition formalizes this limitation.
+
+\begin{proposition}
+\label{prop:extended_computable_processing}
+Let $e\in\mathcal E^\top_{\mathcal O}$, and let $f:\mathcal B^\ast\to\mathcal B^\ast$ be a total computable function. There exists a constant $c_f\geq 0$, depending only on $f$ and the reference universal machine, such that for every $x\in\mathcal B^\ast$ and every $\bar r\in\bar{\mathcal R}_{\mathcal O,e}$,
+\[
+K(\bar r)-K(\bar r\mid x) \geq K(\bar r)-K(\bar r\mid f(x))-c_f.
+\]
+Consequently, if
+\[
+K(\bar r)-K(\bar r\mid f(x))>\lambda+c_f
+\]
+for some $\bar r\in\bar{\mathcal R}_{\mathcal O,e}$, then $x\in\mathcal R_{\mathcal O,e}$.
+\end{proposition}
+\begin{proof}
+Since $f$ is computable, there exists a fixed program that computes $f(x)$ from $x$. Consequently, for every $\bar r\in\mathcal B^\ast$,
+\[
+K(\bar r\mid x) \leq K(\bar r\mid f(x))+c_f,
+\]
+where $c_f$ accounts for the fixed program computing $f$ and the overhead of combining the computations. Subtracting both sides from $K(\bar r)$ gives
+\[
+K(\bar r)-K(\bar r\mid x) \geq K(\bar r)-K(\bar r\mid f(x))-c_f.
+\]
+If the information gain provided by $f(x)$ exceeds $\lambda+c_f$, it follows that
+\[
+K(\bar r)-K(\bar r\mid x)>\lambda.
+\]
+Therefore, $x$ satisfies the information-gain condition in the definition of extended representations, and hence $x\in\mathcal R_{\mathcal O,e}$.
+\end{proof}
+
+This proposition establishes that computable processing cannot increase the algorithmic information shared with an admissible representation by more than a fixed constant. In particular, when a processed dataset satisfies the information-gain condition with a sufficient margin, the original dataset must also qualify as an extended representation of the entity. If two encodings can be effectively transformed into one another, their information gains relative to any admissible representation differ by at most an additive constant. Thus, their association with an entity is stable under computably reversible changes of encoding, except possibly when the information gain lies close to the threshold $\lambda$.
 
 Unlike decodable representations, extended representations need not identify their target uniquely. The same string may share information with admissible representations of several entities, so the sets $\mathcal R_{\mathcal O,e}$ need not be disjoint.
 
@@ -571,140 +605,127 @@ The set $\mathcal R_{\mathcal O,\mathcal E}$ is a subset of $\mathcal B^\ast$ an
 
 Strings outside $\mathcal R_{\mathcal O,\mathcal E}$ are not associated with any entity by the adopted criterion. They may be regarded as \emph{targetless candidate representations}\index{Targetless representations} in the sense discussed in Section~\ref{sec:scientific_representation}. Their exclusion does not establish that they contain no information about any entity: they may fail the threshold, or the selected oracle may lack a suitable decodable reference representation.
 
-The extended-representation construction does not associate strings with entities that are not knowable under the selected oracle. This is a limitation of the formal reference-based definition, rather than a claim that no imperfect information about such entities can exist. Within its stated scope, the construction accommodates scientific representations that precede, or fall short of, complete reconstruction, providing a basis for the analysis of miscoding in Chapter~\ref{chap:Miscoding}.
+The definition of extended representations allows us to study incomplete representations of an entity, even when the available information is insufficient for the oracle to reconstruct it. However, identifying such representations requires the existence of at least one admissible representation of the entity under the selected oracle. If no admissible representation exists, the construction includes only those representations that the oracle can already decode. If the oracle cannot reconstruct the entity from any representation, the corresponding set of extended representations is empty. This does not imply that incomplete information about the entity cannot exist, but only that the present framework cannot formally associate such information with it. Within these limitations, extended representations provide the foundation for studying miscoding in
+Chapter~\ref{chap:Miscoding}.
 
 %
 % Section: Effective Representations
 %
 
+
 \section{Effective Representations}
 \label{sec:effective_representations}
 
-The extended representations introduced in Section~\ref{sec:extended_representations} associate finite strings with entities according to a fixed representation oracle and an algorithmic-information criterion. This theoretical construction does not establish which strings have actually been proposed, accepted, or investigated in scientific practice. Moreover, satisfying the extended-representation criterion does not necessarily guarantee genuine semantic relevance to the intended entity.
-
-Scientific inquiry instead proceeds with candidate representations, which may be incomplete, inaccurate, ambiguous, or entirely mistaken. We call these \emph{effective representations}. Here, \emph{effective} refers to their use or consideration in scientific practice, not to effective computability, successful reconstruction, or scientific validity.
+The extended representations introduced in Section~\ref{sec:extended_representations} associate finite strings with entities according to a fixed representation oracle and an algorithmic-information criterion. This theoretical construction does not establish which strings have actually been proposed, accepted, or investigated in scientific practice. Moreover, satisfying the extended-representation criterion does not necessarily guarantee genuine semantic relevance to the intended entity. Scientific inquiry instead proceeds with candidate representations, which may be incomplete, inaccurate, ambiguous, or entirely mistaken. We call these \emph{effective representations}. Here, \emph{effective} refers to their use or consideration in scientific practice, not to effective computability, successful reconstruction, or scientific validity.
 
 \begin{definition}
 \label{def:effective_representations}
-Let $\mathcal E$ be a set of entities, and fix a scientific context, such as a research community, discipline, or collection of theories and observations under consideration. For each $e\in\mathcal E$, let
+Let $\mathcal E$ be a set of entities, and fix a scientific context, such as a research community, discipline, or collection of theories and observations under consideration. Let $T$ be a linearly ordered set of time indices. For an entity $e\in\mathcal E$ and a time $t\in T$, we define the set of \emph{effective representations}\index{Effective representation} of $e$ at time $t$, denoted by
 \[
-\hat{\mathcal R}_e\subseteq\mathcal B^\ast
+\hat{\mathcal R}_e^t\subseteq\mathcal B^\ast,
 \]
-denote the set of \emph{effective representations}\index{Effective representation} of $e$: the finite binary strings considered in that context to represent or approximate $e$, whether or not the attribution is correct. The set of effective representations for the domain $\mathcal E$ is
-\[
-\hat{\mathcal R}_{\mathcal E}
-=\bigcup_{e\in\mathcal E}\hat{\mathcal R}_e.
-\]
+as the finite binary strings that have been considered in that context to represent or approximate $e$ up to and including time $t$, whether or not the attribution is correct.
 \end{definition}
 
-When the entity set and scientific context are clear, we write $\hat{\mathcal R}$ for $\hat{\mathcal R}_{\mathcal E}$. The sets $\hat{\mathcal R}_e$ need not be disjoint: the same string may be attributed to different entities or competing explanatory targets.
+An entity may have several effective representations, reflecting different observations, interpretations, or hypotheses within the same scientific context. Conversely, the same string may be attributed to more than one entity.
 
-Effective representations are not another level in the hierarchy of admissible, decodable, and extended representations. For a fixed oracle $\mathcal O$, neither
-\[
-\hat{\mathcal R}_e\subseteq\mathcal R_{\mathcal O,e}
-\qquad\text{nor}\qquad
-\mathcal R_{\mathcal O,e}\subseteq\hat{\mathcal R}_e
-\]
-is guaranteed. The first set records candidate attributions made within scientific practice; the second is determined by a theoretical, oracle-relative criterion. An effective representation may fail that criterion, while a theoretical extended representation may never have been proposed or investigated.
+\begin{notation}
+When the time $t$ is fixed and clear from the context, we write $\hat{\mathcal R}_e$ instead of $\hat{\mathcal R}_e^t$. Unless otherwise specified, the omitted time index refers to the present stage of scientific inquiry.
+\end{notation}
 
-These definitions do not introduce time as a mathematical variable. They describe a selected state of scientific inquiry, which may be studied independently of how that state arose or subsequently changed.
-
-\subsection*{Evolution of Effective Representations}
-
-To study the evolution of scientific theories, we may compare effective representations at different stages of inquiry. Let $T$ be a linearly ordered set of time indices and assume that the entity domain $\mathcal E$ and the scientific context being compared remain fixed. For each $t\in T$, let $\hat{\mathcal R}_e^t$ denote the candidate representations of $e$ considered at time $t$. The corresponding domain-wide set is
-\[
-\hat{\mathcal R}_{\mathcal E}^t
-=\bigcup_{e\in\mathcal E}\hat{\mathcal R}_e^t.
-\]
-These are time-indexed instances of the preceding timeless definitions, rather than a different notion of effective representation.
-
-A time-indexed set describes the state of inquiry at a particular time; it need not contain every representation considered earlier. Consequently, neither $\hat{\mathcal R}_e^{t_1}\subseteq\hat{\mathcal R}_e^{t_2}$ nor its converse is generally required when $t_1<t_2$. Representations may be introduced, abandoned, or reinterpreted.
-
-When the cumulative history of investigation is of interest, we may instead collect all representations considered up to a given time.
+Effective representations are not another level in the hierarchy of decodable, admissible, and extended representations. For a fixed oracle $\mathcal O$, neither $\hat{\mathcal R}_e\subseteq\mathcal R_{\mathcal O,e}$ nor $\mathcal R_{\mathcal O,e}\subseteq\hat{\mathcal R}_e$ is guaranteed. The first set records candidate attributions made within scientific practice; the second is determined by a theoretical, oracle-relative criterion. An effective representation may fail that criterion, while a theoretical extended representation may never have been proposed or investigated.
 
 \begin{definition}
-\label{def:cumulative_effective_representations}
-For $t\in T$, the \emph{cumulative effective representations} of an entity $e$ and of the domain $\mathcal E$ are, respectively,
+\label{def:set_effective_representations}
+Let $\mathcal E$ be a set of entities. For each $t\in T$, we define the \emph{set of effective representations}\index{Effective representations!set} of $\mathcal E$ at time $t$ as
 \[
-\hat{\mathcal R}_e^{\leq t}
-=\bigcup_{\substack{u\in T\\u\leq t}}\hat{\mathcal R}_e^u,
-\qquad
-\hat{\mathcal R}_{\mathcal E}^{\leq t}
-=\bigcup_{e\in\mathcal E}\hat{\mathcal R}_e^{\leq t}.
+\hat{\mathcal R}_{\mathcal E}^t = \bigcup_{e\in\mathcal E}\hat{\mathcal R}_e^t.
 \]
+When the time index is fixed and clear from the context, we write $\hat{\mathcal R}_{\mathcal E}$ for $\hat{\mathcal R}_{\mathcal E}^t$. When the entity set and scientific context are also clear, we write $\hat{\mathcal R}$.
 \end{definition}
 
-Unlike the representations considered at a particular time, cumulative effective representations retain previously investigated candidates even after their rejection. They record the historical breadth of inquiry, not the collection of currently accepted explanations.
+Scientific knowledge evolves as new representations are proposed and existing ones are revised, rejected, or abandoned. Consequently, the effective representations of an entity depend not only on the scientific context under consideration, but also on the stage of scientific inquiry. The time index introduced above allows us to distinguish the representations that have entered scientific consideration at different stages. These indices may correspond to calendar dates, historical periods, or successive stages of a research process.
+
+Scientific inquiry introduces new representations while revising, rejecting, or abandoning existing ones. Nevertheless, once a representation has entered scientific consideration, it remains part of the historical record, even if it is subsequently rejected. Consequently, for $t_1<t_2$,
+\[
+\hat{\mathcal R}_e^{t_1} \subseteq \hat{\mathcal R}_e^{t_2}.
+\]
+The expansion of effective representations does not necessarily indicate an improvement in scientific knowledge. Evaluating such improvements requires comparing the quality of the corresponding hypotheses, as discussed in Chapter~\ref{chap:Nescience}. By keeping the entity domain $\mathcal E$ and the scientific context fixed, we can compare these sets over time and examine how the scope of scientific investigation evolves.
+
+\begin{example}
+Consider the topography of a lunar crater as an entity $e$ under scientific investigation. Let $r_1$, $r_2$, and $r_3$ denote binary encodings of an early telescopic drawing, a photograph taken by a spacecraft, and a digital elevation map, respectively. Suppose that these representations enter scientific consideration at three successive times $t_1<t_2<t_3$. The corresponding sets of effective representations are $\hat{\mathcal R}_e^{t_1}=\{r_1\}$, $\hat{\mathcal R}_e^{t_2}=\{r_1,r_2\}$, and $\hat{\mathcal R}_e^{t_3}=\{r_1,r_2,r_3\}$. Although newer representations may supersede earlier ones, all three remain part of the historical record of scientific investigation.
+\end{example}
+
+The example illustrates how the set of effective representations expands as new representations are introduced, regardless of whether previously considered representations remain in scientific use.
+
+% Subsection: Effectively Known and Unknown Entities
 
 \subsection*{Effectively Known and Unknown Entities}
 \label{subsec:known_unknown_entities}
 
-The availability of effective representations allows us to distinguish entities that have entered scientific consideration from those to which no candidate representation is attributed in the selected context.
+The availability of effective representations allows us to distinguish entities that have entered scientific consideration from those to which no candidate representation has been attributed in the selected context.
 
 \begin{definition}
-\label{def:unknown_entity}
-An entity $e\in\mathcal E$ is \emph{effectively known}\index{Effectively known} if $\hat{\mathcal R}_e\neq\varnothing$, and \emph{effectively unknown}\index{Effectively unknown} otherwise. The sets of \emph{effectively known entities}\index{Effectively known entities} and \emph{effectively unknown entities}\index{Effectively unknown entities} are
+\label{def:known_unknown_entities}
+Let $\mathcal E$ be a set of entities within a fixed scientific context. For each $t\in T$, we define the set of \emph{effectively known entities}\index{Effectively known entity} at time $t$ as
 \[
-\hat{\mathcal E}
-=\{e\in\mathcal E:\hat{\mathcal R}_e\neq\varnothing\},
-\qquad
-\mathcal U=\mathcal E\setminus\hat{\mathcal E}.
+\hat{\mathcal E}_t^{\top} = \{e\in\mathcal E : \hat{\mathcal R}_e^t\neq\varnothing\}.
+\]
+The set of \emph{effectively unknown entities}
+\index{Effectively unknown entity} at time $t$ is
+\[
+\hat{\mathcal E}_t^{\bot} = \mathcal E\setminus\hat{\mathcal E}_t^{\top}.
 \]
 \end{definition}
 
-By construction, $\hat{\mathcal E}$ and $\mathcal U$ partition $\mathcal E$. The expression \emph{effectively known} is used in a limited sense: it means that an entity has at least one candidate representation in the specified context, not that it has been correctly identified, reconstructed, or understood. Likewise, effective unknownness records the absence of a candidate attribution, not the impossibility of representing the entity.
+By construction, $\hat{\mathcal E}^{\top}$ and $\hat{\mathcal E}^{\bot}$ partition $\mathcal E$. The expression \emph{effectively known} is used in a limited sense: it means that an entity has been assigned at least one candidate representation in the specified context, not that it has been correctly identified, reconstructed, or understood. Likewise, effective unknownness records the absence of a candidate attribution, not the impossibility of representing the entity.
 
-Effective knowledge must not be confused with \emph{knowability}, introduced in Section~\ref{sec:admissible_oracles}. Knowability concerns the existence, in principle, of a finite decodable representation under at least one admissible oracle. Effective knowledge concerns the representations attributed to entities in scientific practice. Thus, a knowable entity may be effectively unknown; conversely, the formal definitions permit candidate representations to be assigned to entities that are not knowable under the stipulated admissible schemes. Neither status implies the other.
+\begin{notation}
+When the time $t$ is fixed and clear from the context, we write $\hat{\mathcal E}^{\top}$ and $\hat{\mathcal E}^{\bot}$ instead of $\hat{\mathcal E}_t^{\top}$ and $\hat{\mathcal E}_t^{\bot}$, respectively. Unless otherwise specified, the omitted time index refers to the present stage of scientific inquiry.
+\end{notation}
 
-\begin{example}
-\label{ex:luminiferous_ether}
-The luminiferous ether\index{Luminiferous ether} was postulated as a medium for the propagation of light. The hypothesis motivated mathematical models and experimental investigations, including the Michelson--Morley experiment\index{Michelson-Morley experiment}. In a scientific context in which this hypothesis is investigated, such models may be treated as effective representations of its intended subject, despite the later rejection of the proposed physical medium.
-
-This history does not establish that the ether is an unknowable entity. An ether model may be representable as an abstract object, whereas the existence of the hypothesized physical medium is a different question. If the domain $\mathcal E$ is restricted to existing physical entities, a nonexistent medium is not thereby an unknowable member of that domain.
-\end{example}
-
-The same observational record may also be associated with competing scientific interpretations.
+Effective knowledge must not be confused with \emph{knowability}, introduced in Section~\ref{sec:decodable_representations}, or with \emph{perfect knowledge}, introduced in Section~\ref{sec:nescience}. Knowability concerns the existence, in principle, of a finite decodable representation under at least one admissible oracle. Effective knowledge concerns the representations attributed to entities in scientific practice, regardless of their correctness or completeness. Perfect knowledge, by contrast, requires an admissible representation of the entity together with a minimal description of that representation. Thus, an entity may be effectively known even when its available representations are incomplete, inaccurate, or associated with inadequate descriptions. Furthermore, a knowable entity may remain effectively unknown, while scientific practice may assign representations to entities that are not knowable under the stipulated admissible schemes. Neither effective knowledge nor knowability, by itself, guarantees perfect knowledge.
 
 \begin{example}
 \label{ex:phlogiston}
-The phlogiston theory\index{Phlogiston} sought to explain combustion by postulating a substance released during burning. Observations once interpreted in this framework were later explained through oxygen chemistry; Joseph Priestley's \emph{dephlogisticated air}, for example, was subsequently identified as oxygen.
-
-In a context comparing these interpretations, a recorded string $r$ may be attributed to both the phlogiston hypothesis and an oxygen-based explanation. If both attributions are included, the corresponding sets of effective representations overlap. This expresses competing interpretations of a record, not an identification of phlogiston with oxygen or a claim that $r$ satisfies the theoretical extended-representation criterion for both.
+Phlogiston\index{Phlogiston} was a hypothetical substance postulated by early chemical theories to explain combustion. It was believed to be contained in combustible materials and released during burning. Let $e\in\mathcal E$ denote this hypothesized physical substance. Scientists developed representations of its supposed properties and behavior, so that $\hat{\mathcal R}_e\neq\varnothing$. Consequently, phlogiston was effectively known. However, the phlogiston theory was eventually abandoned, and modern chemistry does not recognize phlogiston as an existing physical substance. Under reconstruction conventions that require a physical referent to exist, no admissible representation of this hypothesized substance is possible. Under these conventions, we therefore have $e\in\hat{\mathcal E}^{\top}\cap\mathcal E^{\bot}$.
 \end{example}
 
-The timeless definitions above can also be applied separately to each stage of an evolving scientific context. In particular, for each $t\in T$, define
-\[
-\hat{\mathcal E}^{t}
-=\{e\in\mathcal E:\hat{\mathcal R}_e^{t}\neq\varnothing\},
-\qquad
-\mathcal U^{t}=\mathcal E\setminus\hat{\mathcal E}^{t}.
-\]
-For the cumulative historical record, analogously define
-\[
-\hat{\mathcal E}^{\leq t}
-=\{e\in\mathcal E:\hat{\mathcal R}_e^{\leq t}\neq\varnothing\},
-\qquad
-\mathcal U^{\leq t}=\mathcal E\setminus\hat{\mathcal E}^{\leq t}.
-\]
-The instantaneous sets need not evolve monotonically, since a community may cease to consider a candidate or its proposed target. The cumulative sets, by contrast, satisfy a simple monotonicity property.
+The example illustrates that effective knowledge does not guarantee knowability. Scientific investigation may concern entities whose existence is subsequently rejected, while their effective representations remain part of the historical record of scientific inquiry.
+
+These sets describe the entities that have entered scientific consideration up to a given time. An entity becomes effectively known when a representation is first attributed to it and remains effectively known thereafter, even if all its representations are subsequently rejected or abandoned. Thus, effective knowledge records the historical scope of scientific investigation rather than the collection of entities currently under active investigation.
+
+The cumulative sets satisfy a simple monotonicity property.
 
 \begin{proposition}
 \label{prop:effective_representations_monotonicity}
 For $t_1,t_2\in T$ with $t_1<t_2$ and every $e\in\mathcal E$,
 \[
 \begin{aligned}
-\hat{\mathcal R}_e^{\leq t_1}&\subseteq\hat{\mathcal R}_e^{\leq t_2},
-&\hat{\mathcal R}_{\mathcal E}^{\leq t_1}&\subseteq\hat{\mathcal R}_{\mathcal E}^{\leq t_2},\\
-\hat{\mathcal E}^{\leq t_1}&\subseteq\hat{\mathcal E}^{\leq t_2},
-&\mathcal U^{\leq t_2}&\subseteq\mathcal U^{\leq t_1}.
+\hat{\mathcal R}_e^{t_1}
+&\subseteq
+\hat{\mathcal R}_e^{t_2},
+&
+\hat{\mathcal R}_{\mathcal E}^{t_1}
+&\subseteq
+\hat{\mathcal R}_{\mathcal E}^{t_2},
+\\
+\hat{\mathcal E}_{t_1}^{\top}
+&\subseteq
+\hat{\mathcal E}_{t_2}^{\top},
+&
+\hat{\mathcal E}_{t_2}^{\bot}
+&\subseteq
+\hat{\mathcal E}_{t_1}^{\bot}.
 \end{aligned}
 \]
 \end{proposition}
+
 \begin{proof}
-The set of indices $u\leq t_1$ is contained in the set of indices $u\leq t_2$. Hence the first inclusion follows from the definition of cumulative effective representations, and the second follows by taking unions over $e\in\mathcal E$. The first inclusion implies that an entity represented at some time up to $t_1$ remains historically represented up to $t_2$, giving the third inclusion. Taking complements in the fixed domain $\mathcal E$ yields the fourth.
+Every representation considered up to time $t_1$ has also been considered up to time $t_2$. Hence the first inclusion follows from the definition of time-indexed effective representations, and the second follows by taking unions over $e\in\mathcal E$. The first inclusion implies that an entity represented by time $t_1$ remains effectively known at time $t_2$, giving the third inclusion. Taking complements in the fixed domain $\mathcal E$ yields the fourth.
 \end{proof}
 
-This monotonicity follows from retaining past associations, not from a law of scientific progress. The growth of the cumulative sets measures the scope of historical exploration; it does not imply that representations have become more accurate or that nescience has decreased. Comparing the quality of representations or scientific theories at different stages requires additional measures, including those introduced in Chapter~\ref{chap:Miscoding}.
+This monotonicity follows from retaining past associations, not from a law of scientific progress. The growth of the effective representation sets measures the scope of historical exploration; it does not imply that representations have become more accurate or that nescience has decreased. Comparing the quality of representations or scientific theories at different stages requires additional measures, including those introduced in Chapter~\ref{chap:Miscoding}.
 
 %
 % Section: Joint Representations
@@ -725,15 +746,12 @@ One natural way to enrich a representation is to append symbols that may encode 
 Let $e\in\mathcal E$ be an entity, let $r\in\mathcal R_e$ be an extended representation of $e$, and let $s\in\mathcal B^\ast$ be an arbitrary binary string. We call the concatenated string $rs$ an \emph{augmentation} of $r$, and $s$ an \emph{augmentation string}\index{Augmentation string}.
 \end{definition}
 
-The augmentation string may contain additional information about the original entity, information about other entities, or information unrelated to the entity under investigation. Unlike the operation of joining extended representations, augmentation places no representational requirement on $s$. In particular, the augmented string $rs$ is not guaranteed to belong to $\mathcal R_e$.
-
-Nevertheless, augmentation preserves access to much of the algorithmic information that $r$ provides about an admissible reference representation of $e$. Even when the boundary between $r$ and $s$ is not directly identifiable, the original prefix can be recovered from $rs$ by supplying its length. This yields the following bound.
+The augmentation string may contain additional information about the original entity, information about other entities, or information unrelated to the entity under investigation. Unlike the operation of joining extended representations, augmentation places no representational requirement on $s$. In particular, the augmented string $rs$ is not guaranteed to belong to $\mathcal R_e$. Nevertheless, augmentation preserves access to much of the algorithmic information that $r$ provides about an admissible reference representation of $e$. Even when the boundary between $r$ and $s$ is not directly identifiable, the original prefix can be recovered from $rs$ by supplying its length. This yields the following bound.
 
 \begin{proposition}
-Let $e\in\mathcal E$, let $r\in\mathcal R_e$, and let $s\in\mathcal B^\ast$. Then, for every admissible representation $\bar r\in\bar{\mathcal R}_e$,
+Let $e\in\mathcal E$, let $r\in\mathcal R_e$, let $\bar{\mathcal R}_e\neq\varnothing$, and let $s\in\mathcal B^\ast$. Then, for every admissible representation $\bar r\in\bar{\mathcal R}_e$,
 \[
-K(\bar r\mid rs)
-\leq K(\bar r\mid r)+O(\log(\ell(r)+2)).
+K(\bar r\mid rs) \leq K(\bar r\mid r)+O(\log(\ell(r)+2)).
 \]
 \end{proposition}
 \begin{proof}
@@ -782,7 +800,8 @@ Consider an entity $e$ corresponding to the motion of a physical system, and let
 
 Augmentation may also add information associated with entities other than the original one. Since extended representations need not identify a unique entity, an augmented string may satisfy the representation criterion for several distinct entities.
 
-Thus, augmentation provides a general syntactic mechanism for extending representations. It preserves the original string's algorithmic contribution relative to an admissible reference encoding up to a logarithmic overhead, or up to a constant when a fixed computable recovery procedure is available. Whether the augmentation improves the representation depends on the informational relevance of the appended string.
+Thus, augmentation provides a general syntactic mechanism for extending representations. When admissible reference representations exist, augmentation preserves the original representation's algorithmic contribution to those references up to a logarithmic overhead, or up to a constant when a fixed computable recovery procedure is available. However, augmentation does not necessarily improve representational adequacy. Additional information may reduce deficiency while simultaneously increasing surplus, so its overall effect must be evaluated using the measures of miscoding introduced in
+Chapter~\ref{chap:Miscoding}.
 
 % Subsection: Operation of Reduction
 
@@ -797,55 +816,33 @@ Let $e\in\mathcal{E}$ be an entity, and let $r,s\in\mathcal{B}^\ast$ be binary s
 Reduction removes a suffix from an extended representation. The remaining string may still contain substantial information about an admissible representation of the original entity, or it may have lost information essential to establishing the representational relationship. The following proposition bounds the increase in conditional complexity caused by the removal.
 
 \begin{proposition}
-Let $e\in\mathcal{E}$ be an entity, and let $r,s\in\mathcal{B}^\ast$ satisfy $rs\in\mathcal{R}_e$. Then, for every admissible representation $\bar r\in\bar{\mathcal{R}}_e$,
+Let $e\in\mathcal{E}$ be an entity with $\bar{\mathcal R}_e\neq\varnothing$, and let $r,s\in\mathcal{B}^\ast$ satisfy $rs\in\mathcal{R}_e$. Then, for every admissible representation $\bar r\in\bar{\mathcal{R}}_e$,
 \[
-K(\bar r\mid r)
-\leq K(\bar r\mid rs)+K(s\mid r)
-+O\!\left(\log(K(s\mid r)+2)\right).
+K(\bar r\mid r) \leq K(\bar r\mid rs)+K(s\mid r)+O(1).
 \]
 \end{proposition}
 \begin{proof}
-Given $r$, a shortest conditional description of $s$ given $r$ can be used to reconstruct $s$, after which a fixed procedure forms $rs$ by concatenation. A shortest conditional description of $\bar r$ given $rs$ then reconstructs $\bar r$. Under the two-part description convention adopted in this book, the first description can be made self-delimiting with an additional $O(\log(K(s\mid r)+2))$ bits. The remaining description can then be read and executed by a fixed procedure. Combining these steps yields
+Given $r$, a shortest conditional program for $s$ reconstructs the removed suffix. A fixed procedure then concatenates $r$ and $s$ to recover $rs$. A shortest conditional program for $\bar r$ given $rs$ subsequently reconstructs $\bar r$. Since prefix-free programs are self-delimiting, the two programs can be combined with only constant overhead. Consequently,
 \[
-K(\bar r\mid r)
-\leq K(s\mid r)+K(\bar r\mid rs)
-+O\!\left(\log(K(s\mid r)+2)\right),
+K(\bar r\mid r) \leq K(s\mid r)+K(\bar r\mid rs)+O(1),
 \]
 as required.
 \end{proof}
 
-The proposition shows that the increase in the conditional complexity of an admissible reference representation is bounded by the information needed to recover the removed suffix from the remaining string, together with a logarithmic description overhead. This bound may be large when the removed suffix cannot be recovered from the retained string. It may be small when the removed information is predictable from what remains.
+The proposition shows that the increase in the conditional complexity of an admissible reference representation is bounded by the information needed to recover the removed suffix from the remaining string, together with a constant description overhead. This bound may be large when the removed suffix cannot be recovered from the retained string. It may be small when the removed information is predictable from what remains.
 
 \begin{corollary}
-Let $e\in\mathcal{E}$ be an entity, and let $r,s\in\mathcal{B}^\ast$ satisfy $rs\in\mathcal{R}_e$. If $K(s\mid r)=O(1)$, then, for every $\bar r\in\bar{\mathcal{R}}_e$,
+Let $e\in\mathcal{E}$ be an entity with $\bar{\mathcal R}_e\neq\varnothing$, and let $r,s\in\mathcal{B}^\ast$ satisfy $rs\in\mathcal{R}_e$. If $K(s\mid r)=O(1)$, then, for every $\bar r\in\bar{\mathcal R}_e$,
 \[
 K(\bar r\mid r)\leq K(\bar r\mid rs)+O(1).
 \]
 Here the bounded-complexity condition is understood uniformly over the reductions under consideration.
 \end{corollary}
 \begin{proof}
-If $K(s\mid r)$ is bounded by a fixed constant, then both $K(s\mid r)$ and $\log(K(s\mid r)+2)$ contribute only a constant to the preceding bound.
+If $K(s\mid r)$ is bounded by a fixed constant, the result follows directly from the preceding proposition.
 \end{proof}
 
 The corollary gives a sufficient condition for reduction to preserve information about an admissible reference encoding up to constant overhead. It is not a necessary condition: a removed suffix may be difficult to reconstruct from $r$ yet contain little information relevant to reconstructing $\bar r$. Conversely, reduction may remove substantial information while leaving a string that still qualifies as an extended representation.
-
-\begin{example}
-Let $e\in\mathcal{E}$ admit an admissible representation $\bar r=xy$, where $x$ and $y$ are algorithmically independent and incompressible binary strings of length $n$. Consider the extended representation $xy$, and remove the suffix $y$ to obtain the reduced string $x$. Before reduction,
-\[
-K(xy\mid xy)=O(1).
-\]
-After reduction, the information needed to reconstruct the admissible representation from $x$ is
-\[
-K(xy\mid x)=n+O(\log n).
-\]
-Thus, reduction loses approximately $n$ bits of information about the admissible reference encoding. Nevertheless, under the stated incompressibility and independence assumptions,
-\[
-K(xy)-K(xy\mid x)=n+O(\log n).
-\]
-For sufficiently large $n$, this gain exceeds the fixed threshold $\lambda$ used to define extended representations. Consequently, $x$ remains an extended representation of $e$, even though the reduction has removed substantial information.
-\end{example}
-
-This example shows that reduction can significantly decrease the algorithmic information available about an admissible reference representation without necessarily destroying extendedness. In more extreme cases, removing the entire original representation may eliminate the information needed to satisfy the extended-representation criterion. The resulting empty string need not belong to $\mathcal{R}_e$.
 
 \begin{example}
 Consider an entity $e$ corresponding to a chemical compound, and let $rs\in\mathcal{R}_e$ be a representation containing information about its molecular connectivity and stereochemical configuration. Suppose the suffix $s$ contains redundant annotations that can be reconstructed from the remaining representation $r$. Removing those annotations may preserve the information needed to reconstruct an admissible encoding of the compound. By contrast, if $s$ specifies the configuration of a chiral center, its removal may eliminate information required to distinguish the compound from another stereoisomer. In both cases, the transformation is a reduction, but its consequences for representing the original entity differ.
@@ -871,14 +868,12 @@ We distinguish two cases:
 \end{enumerate}
 \end{definition}
 
-The distinction concerns the entities associated with the component representations rather than their syntactic form. Since the sets of extended representations of distinct entities may overlap, the same pair of strings may admit both interpretations under different choices of associated entities.
-
-Intra-entity joining combines representations associated with one entity, potentially making complementary information available. Inter-entity joining combines representations associated with distinct entities and may reveal information about additional entities. Both are syntactic concatenations: neither guarantees that the resulting string belongs to the set of extended representations of any particular entity.
+The distinction concerns the entities associated with the component representations rather than their syntactic form. Since the sets of extended representations of distinct entities may overlap, the same pair of strings may admit both interpretations under different choices of associated entities. Intra-entity joining combines representations associated with one entity, potentially making complementary information available. Inter-entity joining combines representations associated with distinct entities and may reveal information about additional entities. Both are syntactic concatenations: neither guarantees that the resulting string belongs to the set of extended representations of any particular entity.
 
 Before examining the two cases separately, we establish the general informational properties of joint representations. The first property concerns the preservation of information about admissible reference encodings of the component entities.
 
 \begin{proposition}
-Let $e_1,e_2\in\mathcal{E}$ be entities, and let $r\in\mathcal{R}_{e_1}$ and $s\in\mathcal{R}_{e_2}$. Then, for every admissible representation $\bar r_1\in\bar{\mathcal{R}}_{e_1}$,
+Let $e_1,e_2\in\mathcal{E}$ be entities with $\bar{\mathcal R}_{e_1}\neq\varnothing$ and $\bar{\mathcal R}_{e_2}\neq\varnothing$, and let $r\in\mathcal{R}_{e_1}$ and $s\in\mathcal{R}_{e_2}$. Then, for every admissible representation $\bar r_1\in\bar{\mathcal{R}}_{e_1}$,
 \[
 K(\bar r_1\mid rs)\leq K(\bar r_1\mid r)+O(\log(\ell(r)+2)),
 \]
@@ -897,19 +892,7 @@ as required.
 
 The proposition shows that joint representation preserves the algorithmic information supplied by each component about its admissible reference encodings, up to logarithmic overheads for recovering the components. As in the preceding operations, this does not by itself establish semantic relevance to the associated entities.
 
-The operation also inherits structural properties from ordinary string concatenation.
-
-\begin{proposition}
-Concatenation of extended representations is associative as a string operation. That is, for every $r,s,t\in\mathcal{R}_{\mathcal{E}}$,
-\[
-(rs)t=r(st).
-\]
-\end{proposition}
-\begin{proof}
-The equality follows from the associativity of concatenation on $\mathcal{B}^\ast$.
-\end{proof}
-
-Associativity means that the grouping of successive concatenations does not affect the resulting binary string. It does not imply closure of joint representation on $\mathcal{R}_{\mathcal{E}}$: the intermediate strings $rs$ and $st$ need not themselves be extended representations. Thus, the equality is a statement about string concatenation, not necessarily about two successive applications of the formally defined joint-representation operation.
+The operation also inherits structural properties from ordinary string concatenation. In particular, concatenation is associative: for every $r,s,t\in\mathcal{B}^\ast$, we have that $(rs)t=r(st)$. Associativity means that the grouping of successive concatenations does not affect the resulting binary string. It does not imply closure of joint representation on $\mathcal{R}_{\mathcal{E}}$: the intermediate strings $rs$ and $st$ need not themselves be extended representations. Thus, the equality is a statement about string concatenation, not necessarily about two successive applications of the formally defined joint-representation operation.
 
 Joint representation is not commutative as a string operation: in general, $rs\neq sr$. Ordering may affect how the resulting string relates to the entities under investigation. Nevertheless, reversing the components changes the conditional algorithmic information available from the combined string by at most a logarithmic overhead.
 
@@ -920,11 +903,15 @@ K(x\mid rs)=K(x\mid sr)+O(\log(\ell(rs)+2)).
 \]
 \end{proposition}
 \begin{proof}
-Given $rs$ and the length $\ell(r)$, one can separate the components and construct $sr$. A self-delimiting description of $\ell(r)$ requires $O(\log(\ell(rs)+2))$ bits. Consequently,
+Given $rs$ and the length $\ell(r)$, one can separate the components and construct $sr$. A self-delimiting description of this length requires $O(\log(\ell(rs)+2))$ bits. Hence
+\[
+K(x\mid sr)\leq K(x\mid rs)+O(\log(\ell(rs)+2)).
+\]
+Conversely, given $sr$ and the length $\ell(s)$, one can reconstruct $rs$ with the same order of overhead. Therefore,
 \[
 K(x\mid rs)\leq K(x\mid sr)+O(\log(\ell(rs)+2)).
 \]
-The reverse inequality follows by specifying the corresponding boundary in $sr$ and reconstructing $rs$. Combining the two inequalities establishes the result.
+Combining both inequalities establishes the result.
 \end{proof}
 
 Hence the two concatenation orders are equivalent up to logarithmic overhead for the purpose of reconstructing a specified string, even though they need not have the same interpretation under a representation oracle.
@@ -949,16 +936,14 @@ K(x\mid rr)\leq K(x\mid r)+O(1).
 Combining these inequalities gives the result.
 \end{proof}
 
-This establishes the \emph{informational idempotence} of duplication: repeating a representation does not add independent algorithmic information beyond constant overhead. The string operation itself is not idempotent, since $rr$ is generally different from $r$. Nor must the representation oracle reconstruct the same entity from both strings.
+This establishes the \emph{informational idempotence}\index{informational idempotence} of duplication: repeating a representation does not add independent algorithmic information beyond constant overhead. The string operation itself is not idempotent, since $rr$ is generally different from $r$. Nor must the representation oracle reconstruct the same entity from both strings.
 
 An intra-entity joint representation combines two extended representations of the same entity. Its purpose is to make their potentially complementary informational contributions jointly available. The general preservation property takes a particularly useful form in this case.
 
 \begin{proposition}
-Let $e\in\mathcal{E}$ be an entity, and let $r,s\in\mathcal{R}_e$. Then, for every $\bar r\in\bar{\mathcal{R}}_e$,
+Let $e\in\mathcal{E}$ be an entity with $\bar{\mathcal R}_e\neq\varnothing$, and let $r,s\in\mathcal{R}_e$. Then, for every $\bar r\in\bar{\mathcal{R}}_e$,
 \[
-K(\bar r\mid rs)\leq
-\min\{K(\bar r\mid r),K(\bar r\mid s)\}
-+O(\log(\ell(rs)+2)).
+K(\bar r\mid rs)\leq \min\{K(\bar r\mid r),K(\bar r\mid s)\} +O(\log(\ell(rs)+2)).
 \]
 \end{proposition}
 \begin{proof}
@@ -977,50 +962,23 @@ Thus, intra-entity joining preserves, up to logarithmic overhead, the informatio
 
 \begin{example}
 \label{ex:lung_cancer_joint}
-Let $e$ be the entity corresponding to the causes of lung cancer. Suppose that $r$ is a representation consisting of observations collected exclusively from male subjects, while $s$ contains observations collected exclusively from female subjects. Both representations may contain nontrivial information about $e$ while omitting information about population variability.
-
-The intra-entity joint representation $rs$ combines these collections of observations. If the datasets contain complementary information, their combination may provide a more informative representation of $e$ than either component separately. The combination does not, however, guarantee a less biased or more adequate representation; its contribution depends on the information contained in the datasets.
+Let $e$ be the entity corresponding to the causes of lung cancer. Suppose that $r$ is a representation consisting of observations collected exclusively from male subjects, while $s$ contains observations collected exclusively from female subjects. Suppose that, under the selected representation oracle, both datasets qualify as extended representations of $e$, although each may omit information about population variability. The intra-entity joint representation $rs$ combines these collections of observations. If the datasets contain complementary information, their combination may provide a more informative representation of $e$ than either component separately. The combination does not, however, guarantee a less biased or more adequate representation; its contribution depends on the information contained in the datasets.
 \end{example}
 
 Intra-entity joining is therefore a mechanism for combining information associated with an existing entity. Its significance lies in the possible complementarity of the components, not merely in the increased length of the resulting string. Whether the combination reduces deficiency, increases surplus, or decreases miscoding depends on their informational content, as studied in Chapter~\ref{chap:Miscoding}.
 
-An inter-entity joint representation combines extended representations of two distinct entities. Its purpose may be to investigate whether their combination carries information about entities beyond the two originally associated with the components.
+An inter-entity joint representation combines extended representations of two distinct entities. Its purpose may be to investigate whether their combination carries information about entities beyond the two originally associated with the components. Let $e_1,e_2\in\mathcal{E}$ be distinct, and let $r\in\mathcal{R}_{e_1}$ and $s\in\mathcal{R}_{e_2}$. The string $rs$ may remain informative about $e_1$ and $e_2$, and it may also satisfy the extended-representation criterion for another entity $e_3\in\mathcal{E}$. Since extended representations are not defined through unique identification, the same string may be associated with several entities.
 
-Let $e_1,e_2\in\mathcal{E}$ be distinct, and let $r\in\mathcal{R}_{e_1}$ and $s\in\mathcal{R}_{e_2}$. The string $rs$ may remain informative about $e_1$ and $e_2$, and it may also satisfy the extended-representation criterion for another entity $e_3\in\mathcal{E}$. Since extended representations are not defined through unique identification, the same string may be associated with several entities.
-
-The following example illustrates how inter-entity joining can make substantially more information about an additional entity available than either component supplies individually.
+The following example illustrates how inter-entity joining can make information about an additional entity available through the combination of observations associated with two distinct entities.
 
 \begin{example}
-Let $x,y\in\mathcal{B}^\ast$ be algorithmically independent, incompressible binary strings of equal length $n$, and let $z=x\oplus y$, where $\oplus$ denotes bitwise exclusive OR.
-
-Consider three distinct entities $e_1,e_2,e_3\in\mathcal{E}$ whose admissible representations include $x$, $y$, and $z$, respectively. Since admissible representations are decodable, $x\in\mathcal{R}_{e_1}$ and $y\in\mathcal{R}_{e_2}$.
-
-Under the stated incompressibility and independence assumptions, knowing either component alone leaves approximately $n$ bits of $z$ unspecified:
-\[
-K(z\mid x)=n+O(\log n),
-\qquad
-K(z\mid y)=n+O(\log n).
-\]
-By contrast, the joint string $xy$ allows $z$ to be reconstructed by a fixed program. Because the components have equal length, they can be separated by dividing $xy$ into two halves, so
-\[
-K(z\mid xy)=O(1).
-\]
-Since $K(z)=n+O(\log n)$, it follows that
-\[
-K(z)-K(z\mid xy)=n+O(\log n).
-\]
-For sufficiently large $n$, this information gain exceeds the fixed threshold $\lambda$ used to define extended representations. As $z\in\bar{\mathcal{R}}_{e_3}$, we conclude that
-\[
-xy\in\mathcal{R}_{e_3}.
-\]
-By comparison, the information gain relative to $z$ from either component alone is at most $O(\log n)$. Thus, the joint representation provides substantially more algorithmic information about this admissible reference encoding than either component individually. This does not establish that $x$ or $y$ lies outside $\mathcal{R}_{e_3}$: either string might satisfy the threshold criterion, possibly through another admissible reference encoding of $e_3$.
+Consider three entities: hydrogen $e_1$, oxygen $e_2$, and water $e_3$. Let $r\in\mathcal R_{e_1}$ and
+$s\in\mathcal R_{e_2}$ be extended representations containing information about the atomic structures and chemical properties of hydrogen and oxygen, respectively. Their inter-entity joint representation $rs$
+combines information about the two elements. Since water is composed of hydrogen and oxygen, this information may contribute to reconstructing an admissible representation of water. In particular, if there exists
+$\bar r_3\in\bar{\mathcal R}_{e_3}$ such that $K(\bar r_3)-K(\bar r_3\mid rs)>\lambda$, then $rs\in\mathcal R_{e_3}$. Nevertheless, the representations of hydrogen and oxygen do not, by themselves, determine the molecular structure of water. Additional information concerning stoichiometry and chemical bonding may be required. Thus, the joint representation may qualify as an extended representation of a third entity without containing sufficient information for its complete reconstruction.
 \end{example}
 
-The previous example demonstrates that information available from a joint representation need not be substantially available from either component separately. A computable relationship between the components can make information about an additional entity accessible from their combination.
-
-Inter-entity joining does not, however, guarantee that the joint string is an extended representation of an additional entity. It may contain only redundant information or remain informative solely about the original entities. It may also improve a representation of one of those entities by incorporating information associated with the other. Its potential role in the discovery of previously unrecognized entities will be examined in the later applications of the theory.
-
-\subsubsection*{Joint Representations of Finite Collections}
+The previous example illustrates that information available from a joint representation need not be available from either component separately. A relationship between the entities under investigation can make information about an additional entity accessible from their combination. Inter-entity joining does not, however, guarantee that the joint string is an extended representation of an additional entity. It may contain only redundant information or remain informative solely about the original entities. It may also improve a representation of one of those entities by incorporating information associated with the other. Its potential role in the discovery of previously unrecognized entities will be examined in the later applications of the theory.
 
 The concept of joint representation extends from pairs to arbitrary finite collections.
 
@@ -1046,6 +1004,214 @@ Thus, the joint string preserves access to the algorithmic information provided 
 
 
 \section{Representations of Research Areas}
+\label{sec:representations_research_areas}
+
+Research areas are subsets of the set of entities $\mathcal E$. Once individual entities admit representations, it is natural to ask how an entire research area can be represented. A representation of an area should collect representations of its constituent entities while allowing each component to be recovered independently. Unlike ordinary joint representation, introduced in Section~\ref{sec:joint_representations}, which uses string concatenation, an area representation uses a structured encoding that preserves component boundaries. For admissible representations, the associated entities can be identified through reconstruction. For extended representations, the intended correspondence between components and entities must generally be specified separately.
+
+Two limitations arise. A research area may contain infinitely many entities, whereas every representation is a finite binary string. Moreover, some entities may not admit admissible representations under the selected representation oracle. We therefore begin by considering finite collections of entities for which admissible representations exist. Throughout this section, a representation oracle $\mathcal O$ and the threshold $\lambda$ used to define extended representations are fixed, and their subscripts are omitted when unambiguous.
+
+\begin{definition}
+Let $F\subseteq\mathcal E$ be a nonempty finite research area. We say that $F$ is \emph{representable}\index{Representable research area} under a representation oracle $\mathcal O$ if every entity $e\in F$ admits at least one admissible representation, that is,
+\[
+\bar{\mathcal R}_{\mathcal O,e}\neq\varnothing
+\qquad\text{for every }e\in F.
+\]
+\end{definition}
+
+Representability is defined relative to the selected representation oracle. A finite research area may be representable under one oracle but not under another. An arbitrary research area $A\subseteq\mathcal E$ need not be representable, either because it contains infinitely many entities or because some of its entities have no admissible representations under the selected oracle. Nevertheless, representable finite subareas $F\subseteq A$ can be studied as practical approximations of $A$, allowing researchers to progressively improve their understanding of the larger research area without requiring a complete representation of all its constituent entities.
+
+For a representable research area, we can construct a representation by selecting an admissible representation of each constituent entity and combining them through a structured encoding.
+
+\begin{definition}
+Let $F\subseteq\mathcal E$ be a representable research
+area containing $n$ entities. We define the
+\emph{set of admissible representations of $F$}
+\index{Admissible representation of a research area}
+as
+\[
+\bar{\mathcal R}_F
+=
+\left\{
+\langle \bar r_1,\ldots,\bar r_n\rangle
+\;\middle|\;
+\begin{array}{l}
+\bar r_i\in\bar{\mathcal R}_{\mathcal O}
+\text{ for every }i,\\
+\{\delta_{\mathcal O}(\bar r_1),\ldots,
+\delta_{\mathcal O}(\bar r_n)\}=F
+\end{array}
+\right\},
+\]
+where $\langle\cdot\rangle$ denotes a fixed
+computable, self-delimiting encoding of finite
+sequences from which the number and values
+of the components can be recovered effectively.
+\end{definition}
+
+An admissible representation of a research area combines admissible representations of all its constituent entities. The resulting string is therefore admissible in a componentwise sense: each component adequately represents its corresponding entity under the selected oracle. This does not imply that the complete string is itself an admissible representation of some additional entity.
+
+The encoding preserves the boundaries and order of the component strings. However, no predefined ordering of the entities in $F$ is required. Since every admissible representation is decodable under the selected oracle, the reconstruction function uniquely determines the entity associated with each component. Consequently, the correspondence between components and entities can be recovered from the admissible area representation itself. The construction does not require an effective enumeration of $\mathcal E$.
+
+Since $F$ is representable, the set $\bar{\mathcal R}_F$ is nonempty. Its elements provide the theoretical references against which the adequacy of other representations of $F$ can be evaluated.
+
+We can also define extended representations of research areas by combining extended representations of their constituent entities.
+
+\begin{definition}
+Let $F\subseteq\mathcal E$ be a representable research area containing $n$ entities. We define the \emph{set of extended representations of $F$}\index{Extended representation of a research area} as
+\[
+\mathcal R_F
+=
+\left\{
+\langle r_1,\ldots,r_n\rangle
+\;\middle|\;
+\begin{array}{l}
+\text{there exists an ordering }
+(e_1,\ldots,e_n)\text{ of }F\\
+\text{such that }
+r_i\in\mathcal R_{e_i}
+\text{ for every }i
+\end{array}
+\right\}.
+\]
+\end{definition}
+
+An extended area representation is interpreted relative to a specified ordering of the entities, which establishes the intended correspondence between its components and the entities in $F$.
+
+An extended representation of a research area collects extended representations of its constituent entities. Each component may contain incomplete, redundant, or otherwise inadequate information about its associated entity, provided it satisfies the extended-representation criterion. Unlike admissible representations, extended representations do not necessarily identify their associated entities uniquely. Therefore, the ordering of the entities must be specified as part of the scientific context in which an extended area representation is used. Different orderings may assign the same component strings to different entities, whenever the corresponding extended-representation sets overlap.
+
+Since every admissible representation is an extended representation, it follows directly that $\bar{\mathcal R}_F\subseteq\mathcal R_F$. Thus, admissible area representations constitute a special case of extended area representations. The latter allow the study of research areas whose constituent entities are represented with different degrees of adequacy.
+
+An extended area representation is not necessarily an extended representation of any individual entity. It is a structured string constructed from representations of several entities and can be analyzed or described without introducing a separate representation oracle for research areas.
+
+For an arbitrary research area $A\subseteq\mathcal E$, an extended representation of a representable finite subarea $F\subseteq A$ provides a partial representation of $A$. Such a representation does not necessarily cover every entity in $A$, and its adequacy with respect to $F$ does not establish adequate representation of the entire area.
+
+The fundamental structural property of an area representation is that its components remain recoverable.
+
+\begin{proposition}
+Let $F=\{e_1,\ldots,e_n\}$ be a representable research area with a specified ordering, and let $\rho_F=\langle r_1,\ldots,r_n\rangle\in\mathcal R_F$ be an extended area representation associated with that ordering. Each component $r_i$ can be recovered effectively from $\rho_F$ when its position $i$ is given.
+\end{proposition}
+\begin{proof}
+The fixed sequence encoding has a computable parsing procedure. Given $\rho_F$, this procedure recovers the ordered sequence and returns the component at the specified position $i$.
+\end{proof}
+
+The proposition concerns recovery of the component string $r_i$, not identification or reconstruction of its intended entity $e_i$. For extended area representations, the intended entity is determined by the specified ordering. The proposition allows components to be analyzed, compared, or described independently.
+
+The structured encoding also preserves access to the algorithmic information supplied by each component about admissible representations of its corresponding entity.
+
+\begin{proposition}
+Let $F=\{e_1,\ldots,e_n\}$ be a representable research area with a specified ordering, and let $\rho_F=\langle r_1,\ldots,r_n\rangle\in\mathcal R_F$ be an extended area representation associated with that ordering. Then, for every $i\in\{1,\ldots,n\}$ and every admissible representation $\bar r_i\in\bar{\mathcal R}_{e_i}$,
+\[
+K(\bar r_i\mid\rho_F)
+\leq K(\bar r_i\mid r_i)+O(\log(n+2)).
+\]
+\end{proposition}
+\begin{proof}
+The number of components $n$ is computable from the structured string $\rho_F$. Since $1\leq i\leq n$, the index $i$ can be encoded in a fixed-length binary field of $O(\log(n+2))$ bits, with the field length determined by $n$. Given $\rho_F$ and this index, a fixed procedure recovers $r_i$. It can then execute a shortest conditional description of $\bar r_i$ given $r_i$. The index field has a known length, so combining it with that conditional description requires only a fixed additional decoding procedure. Hence
+\[
+K(\bar r_i\mid\rho_F)
+\leq K(\bar r_i\mid r_i)+O(\log(n+2)),
+\]
+as claimed.
+\end{proof}
+
+Thus, an extended area representation preserves access to the algorithmic information that each component supplies about its admissible reference encodings, up to the cost of identifying that component. This does not itself establish the semantic relevance of that information to the entity.
+
+Area representations are generally not unique. An entity may have several admissible or extended representations, and the components of a finite area may be encoded in different orders. The same research area may therefore admit different structured representations. Moreover, a representation of a finite subarea $F\subseteq A$ can also serve as a partial representation of any larger area containing $F$, provided the component-to-entity correspondence can be recovered or is retained in the chosen context.
+
+\subsection*{Effective Representations of Research Areas}
+
+The preceding constructions describe representations that are possible in principle under a selected representation oracle. Scientific practice, however, proceeds without direct access to the admissible representations of the entities under investigation. Researchers must determine both which entities belong to a research area and which strings adequately represent them.
+
+Consequently, an effective representation of a research area is not merely an available approximation to a theoretical area representation. It also reflects a scientific hypothesis about the composition of the area itself.
+
+As in Section~\ref{sec:effective_representations}, effective representations are cumulative, retaining all candidates proposed or considered up to a given time. The same convention applies to the entities considered as possible constituents of a research area.
+
+\begin{definition}
+Let $A\subseteq\mathcal E$ be a research area, and let $t\in T$. We define the \emph{effectively known part of the research area}\index{Effectively known part of an area}, denoted by $\hat A^t$, as the set of entities that have been proposed or considered as members of $A$ by time $t$ and have been assigned at least one effective representation within the selected scientific context.
+\end{definition}
+
+The set $\hat A^t$ records the historical candidates for membership in $A$ that possess effective representations. It is not necessarily a subset of $A$: researchers may incorrectly include entities that do not belong to the area. Conversely, entities that belong to $A$ may remain absent from $\hat A^t$ because they have not yet been identified or represented.
+
+Membership in $\hat A^t$ does not guarantee knowability or successful reconstruction. The set may contain hypothetical, fictitious, incorrectly classified, or otherwise theoretically unknowable entities.
+
+An effective representation of the area is constructed by selecting a finite collection of candidate entities and an effective representation of each one.
+
+\begin{definition}
+Let $A\subseteq\mathcal E$ be a research area, and let $t\in T$. Let $\hat F=\{\hat e_1,\ldots,\hat e_n\}\subseteq\hat A^t$ be a nonempty finite set of candidate constituent entities, with a specified ordering $\hat e_1,\ldots,\hat e_n$. For each $i=1,\ldots,n$, choose an effective representation $\hat r_i^t\in\hat{\mathcal R}_{\hat e_i}^t$.
+
+We define an \emph{effective representation of the research area}\index{Effective representation of a research area} $A$ at time $t$, associated with the candidate subarea $\hat F$, as the binary string
+\[
+\hat\rho_{\hat F}^t
+=
+\langle\hat r_1^t,\ldots,\hat r_n^t\rangle.
+\]
+\end{definition}
+
+When the time $t$ is fixed and clear from the context, we write $\hat A$ and $\hat\rho_{\hat F}$ instead of $\hat A^t$ and $\hat\rho_{\hat F}^t$, respectively. Unless otherwise specified, the omitted time index refers to the present stage of scientific inquiry.
+
+An effective area representation incorporates two selections: the candidate entities $\hat F$ and their corresponding effective representations. Neither selection is guaranteed to be correct.
+
+As with extended area representations, the ordering of candidate entities establishes the intended correspondence between components and entities. This correspondence cannot generally be recovered from the component strings alone, since effective representations are not necessarily decodable.
+
+In particular, an effective area representation may omit entities that belong to $A$, include entities that do not belong to $A$, or associate candidate entities with strings that fail to represent them adequately. Its components need not belong to the corresponding theoretical extended-representation sets, and the candidate area $\hat F$ need not be representable.
+
+The distinction between effective and theoretical area representations is therefore fundamental. Admissible and extended area representations are defined relative to a specified representable collection of entities. Effective area representations instead record the candidate entities and representations considered within scientific practice, without requiring that those candidates correspond to a representable area.
+
+The cumulative set $\hat A^t$ may contain several competing or historically superseded candidate entities. Likewise, each set $\hat{\mathcal R}_{\hat e_i}^t$ may contain several competing or superseded representations. An individual effective area representation selects particular candidates from these cumulative sets. The selection may express the currently preferred scientific hypothesis, although no such preference is required by the definition.
+
+\begin{example}
+Consider the investigation of the planets of the Solar System. At a particular stage of astronomical research, an effective area representation may include the planets identified at that time, together with the available representations of their orbital properties.
+
+The candidate collection may omit planets that have not yet been discovered, include objects subsequently shown not to be planets, or contain inaccurate representations of known planetary orbits.
+
+As scientific understanding develops, researchers may introduce additional candidate entities, revise the representations of existing ones, or reject earlier classifications. These changes produce new effective area representations, while the cumulative historical record retains the previously considered candidates.
+\end{example}
+
+\subsection*{Evolution of Area Representations}
+
+To analyze scientific development, let $T$ be the linearly ordered set of time indices introduced in Section~\ref{sec:effective_representations}, with the entity domain and scientific context fixed for the comparison.
+
+Since effective representations and candidate entity assignments are cumulative, $\hat A^t$ contains every entity that has been considered a member of $A$ and assigned an effective representation by time $t$, including candidates that were subsequently rejected or superseded.
+
+Consequently, the effectively known part of a fixed research area satisfies a monotonicity property.
+
+\begin{proposition}
+Let $A\subseteq\mathcal E$ be a fixed research area, and let $t_1,t_2\in T$ satisfy $t_1<t_2$. Then
+\[
+\hat A^{t_1}\subseteq\hat A^{t_2}.
+\]
+\end{proposition}
+\begin{proof}
+Every entity in $\hat A^{t_1}$ has been proposed or considered as a member of $A$ and assigned an effective representation by time $t_1$. Since both records are cumulative, the entity remains in the historical record at every later time $t_2>t_1$. Therefore, it also belongs to $\hat A^{t_2}$.
+\end{proof}
+
+The proposition establishes the cumulative character of the historical record, not the progressive correctness of scientific classifications. An entity may remain in $\hat A^t$ even after researchers conclude that it does not belong to $A$.
+
+Likewise, individual effective area representations need not evolve monotonically. A representation selected at time $t_2$ may omit candidate entities or replace component strings included in a representation selected at an earlier time $t_1$. Such changes do not contradict the cumulative character of the underlying effective sets, since previously considered candidates remain available even when they are no longer selected.
+
+Scientific progress may therefore involve several distinct changes: discovering entities previously absent from the candidate area, rejecting entities incorrectly included, improving representations of identified entities, and revising the relationships between them.
+
+These changes are not necessarily accompanied by an increase in the number of entities selected for an effective area representation. Removing an incorrectly included entity, for example, may constitute scientific progress even though the resulting candidate area contains fewer entities.
+
+The distinction between theoretical and effective area representations also has consequences for the evaluation of miscoding. For a representable finite area $F$, its admissible representations $\bar{\mathcal R}_F$ provide the reference against which an extended or effective area representation may be evaluated. However, an effective representation may be associated with a candidate area $\hat F$ that differs from $F$. Since the correspondence between components and entities is not necessarily recoverable from extended or effective representations, comparing the encoded strings alone need not identify errors in the composition of the area. The evaluation of such errors requires additional consideration in the theory of miscoding.
+
+Finally, these results concern a fixed research area $A$. Scientific development may also lead researchers to revise the definition or scope of the area itself. For a time-varying research area $A^t$, neither its successive memberships nor the selected effective representations need be monotonic. Moreover, the growth of the cumulative historical record, even when monotonic, does not by itself imply decreasing miscoding or improving scientific understanding.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Old Representations of Research Areas}
 \label{sec:representations_research_areas}
 
 Research areas are subsets of the set of entities $\mathcal E$. Once individual entities admit representations, it is natural to ask how an entire research area can be represented. A representation of an area should collect representations of selected constituent entities while allowing each component to be identified and recovered independently. Unlike ordinary joint representation, introduced in Section~\ref{sec:joint_representations}, which uses string concatenation, an area representation uses a structured encoding that preserves component boundaries. The correspondence between components and entities must also be specified, although it need not be encoded in the resulting string.

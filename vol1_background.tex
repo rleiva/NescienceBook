@@ -132,7 +132,6 @@ For the binary alphabet $\mathcal{B}=\{0,1\}$, shortlex ordering produces the se
 $\mathbb{N}$ and $\mathcal{B}^*$. Consequently, $\mathcal{B}^*$ is countably infinite.
 \end{example}
 
-
 For any object $O$ equipped with a specified binary encoding, we use the notation $\langle O\rangle$ to denote its encoded string. Given objects $O_1,\ldots,O_k$, the notation $\langle O_1 O_2 \ldots O_k\rangle$ denotes the plain concatenation $\langle O_1\rangle\cdots\langle O_k\rangle$, which does not generally allow the boundaries between individual encodings to be recovered. A \emph{structured encoding}\index{Structured encoding} is an encoding of a finite sequence of objects into a single binary string from which the original components can be recovered uniquely and effectively. We denote such an encoding by $\langle O_1,\ldots,O_k\rangle$ and assume a fixed, computable, and injective encoding convention with a computable decoding procedure. One possible construction is
 \[
 \langle O_1,\ldots,O_k\rangle = \overline{\langle k\rangle} \overline{\langle O_1\rangle}
@@ -173,9 +172,9 @@ where $x_1$ and $x_2$ are its \emph{coordinates}\index{Coordinates}. The supersc
 \section{Computability}
 \label{sec:computability}
 
-The theory of nescience relies on the mathematical notion of a \emph{computable procedure}: a method specified by a finite set of precise instructions that can be executed mechanically. In 1936, Alan Turing introduced an abstract model of computation, known as the \emph{Turing machine}, capable of performing any procedure considered effectively computable. This idea is formalized by the \emph{Church-Turing thesis}, which identifies effective computation with computation by a Turing machine. Although not a mathematical theorem, the thesis is widely accepted, supported by the equivalence of several independent models of computation, including lambda calculus and recursive functions.
+The theory of nescience relies on the mathematical notion of a \emph{computable procedure}: a method specified by a finite set of precise instructions that can be executed mechanically. In 1936, Alan Turing introduced an abstract model of computation, known as the \emph{Turing machine}. The \emph{Church--Turing thesis}\index{Church--Turing thesis} identifies effectively computable procedures with those that can be realized by Turing machines. Although not a mathematical theorem, the thesis is widely accepted, supported by the equivalence of several independently developed models of computation, including lambda calculus and recursive functions.
 
-Computability provides the foundation for treating descriptions as finite programs capable of generating representations. A \emph{universal Turing machine} can simulate any other Turing machine, but certain well-defined problems, such as the \emph{halting problem}, cannot be solved algorithmically. These limitations motivate the distinction between computable and non-computable functions, and between decidable and computably enumerable sets. The theory of nescience also employs \emph{oracle Turing machines}, which extend ordinary computation by allowing access to abstract sources of information that need not be computable. Together, these concepts establish the computational foundations required to study representations, descriptions, and the limits of scientific knowledge.
+Computability provides the foundation for treating descriptions as finite programs capable of generating representations. A \emph{universal Turing machine} can simulate any other Turing machine, but certain well-defined problems, such as the \emph{halting problem}, cannot be solved algorithmically. These limitations motivate the distinction between computable and non-computable functions, and between decidable and computably enumerable sets. Of particular importance to the theory of nescience are \emph{prefix-free Turing machines}, which provide the computational foundation for measuring the length of descriptions and defining Kolmogorov complexity. The theory also employs the notion of an \emph{oracle}, which allows computation to be studied relative to additional information that need not itself be computable.
 
 % Subsection: Turing Machines
 
@@ -206,40 +205,36 @@ A \emph{Turing machine}\index{Turing machine} is an abstract model of computatio
 \caption{\label{fig:Turing-Machine}A Turing machine.}
 \end{figure}
 
-For the purposes of this book, we restrict attention to binary input strings $s\in\mathcal{B}^\ast$, where $\mathcal{B}=\{0,1\}$, and tape symbols drawn from $\{0,1,\sqcup\}$, where $\sqcup$ denotes a blank cell. These restrictions do not reduce the computational power of the model. We denote by $T(s)$ the output produced by a Turing machine $T$ on input $s$, whenever the computation terminates. We write $T(s)\downarrow$ if the machine halts on input $s$, and $T(s)\uparrow$ if it does not halt. Thus, a Turing machine need not produce an output for every input, a property that motivates the distinction between partial and total computable functions.
+For the purposes of this book, we restrict attention to binary input strings $s\in\mathcal{B}^\ast$, where $\mathcal{B}=\{0,1\}$, and tape symbols drawn from $\{0,1,\sqcup\}$, where $\sqcup$ denotes a blank cell. These restrictions do not reduce the computational power of the model. We assume a fixed, computable output convention under which every terminating computation produces a well-defined finite binary string. We denote by $T(s)$ the output produced by a Turing machine $T$ on input $s$, whenever the computation terminates. We write $T(s)\downarrow$ if the machine halts on input $s$, and $T(s)\uparrow$ if it does not halt. Thus, every Turing machine determines a partial function from binary strings to binary strings, whose domain is the set of inputs on which the machine halts.
 
 The Turing machine model is remarkably robust: standard variations involving multiple tapes, additional symbols, or other effectively simulable mechanisms do not change the class of functions that can be computed. They may affect the resources required for computation, but not what is computable in principle.
 
-% Subsection: Universal Turing Machine
+Every Turing machine is specified by a finite set of states and transition rules. Consequently, each machine $T$ can be encoded as a finite binary string, denoted by $\langle T\rangle$, using a fixed, computable, and injective encoding scheme in which valid machine encodings can be effectively recognized and decoded. By enumerating binary strings and selecting valid machine encodings, all Turing machines can be effectively enumerated. Different machines may compute the same function, but each valid encoding identifies a particular machine.
 
-\subsection*{Universal Turing Machines}
-
-Every Turing machine is specified by a finite set of states and transition rules. Consequently, each machine $T$ can be encoded as a finite binary string, denoted by $\langle T\rangle$, using a fixed, computable encoding scheme in which valid machine encodings can be effectively recognized. By enumerating binary strings and selecting valid machine encodings, all Turing machines can be effectively enumerated. Different machines may compute the same function, but each valid encoding identifies a particular machine.
-
-A universal Turing machine\index{Universal Turing machine} is a machine capable of simulating the computation of any other Turing machine. Rather than being designed to solve a particular problem, it receives both the encoding of a machine and its input, and executes the corresponding computation. We assume a fixed, computable, uniquely decodable encoding $\langle\langle T\rangle,s\rangle$ of machine--input pairs.
+A universal Turing machine is capable of simulating the computation of any other Turing machine. Rather than being designed to solve a particular problem, it receives both the encoding of a machine and its input, and executes the corresponding computation. We encode machine--input pairs using the structured encoding $\langle\langle T\rangle,s\rangle$, from which both components can be recovered effectively and unambiguously.
 
 \begin{definition}
 \label{def:Universal-Turing-Machine}
-A \emph{universal Turing machine} is a Turing machine $U$ such that, for every Turing machine $T$ and every input string $s\in\mathcal{B}^\ast$,
+A \emph{universal Turing machine}\index{Universal Turing machine} is a Turing machine $U_0$ such that, for every Turing machine $T$ and every input string $s\in\mathcal{B}^\ast$,
 \[
-U(\langle\langle T\rangle,s\rangle)\downarrow
+U_0(\langle\langle T\rangle,s\rangle)\downarrow
 \iff T(s)\downarrow,
 \]
 and whenever these computations halt,
 \[
-U(\langle\langle T\rangle,s\rangle)=T(s).
+U_0(\langle\langle T\rangle,s\rangle)=T(s).
 \]
 \end{definition}
 
-The existence of universal Turing machines is a fundamental result of computability theory. Such a machine can be constructed by interpreting the encoded transition rules of an arbitrary machine and simulating its execution step by step. The simulation preserves both the output of terminating computations and the non-termination of computations that run indefinitely. A detailed construction is beyond the scope of this book.
+The existence of universal Turing machines is a fundamental result of computability theory. Such a machine can be constructed by interpreting the encoded transition rules of an arbitrary machine and simulating its execution step by step. The simulation preserves both the output of terminating computations and the non-termination of computations that run indefinitely. On strings that do not encode valid machine--input pairs, the universal machine may be constructed to remain undefined.
 
-Universal computation provides the foundation for treating descriptions as finite programs that can be interpreted and executed by a common computational procedure.
+Universal computation establishes that arbitrary computations can be interpreted and executed by a single computational procedure. However, universality alone requires neither a prefix-free halting domain nor a constant additional program length when simulating other machines.
 
-% Subsection: Non computable problems
+% Subsection: Non-Computable Problems
 
 \subsection*{Non-Computable Problems}
 
-Although Turing machines formalize the notion of effective computation, not every well-defined mathematical problem can be solved by an algorithm. Such problems are called \emph{non-computable}\index{Non-computable problem}. Non-computability must be distinguished from computational complexity: a problem may require enormous computational resources while remaining computable in principle. A non-computable problem, by contrast, admits no algorithm that solves every instance, regardless of the resources available.
+Although Turing machines formalize the notion of effective computation, not every well-defined mathematical problem can be solved by an algorithm. Such problems are called \emph{non-computable}\index{Non-computable problem}. Non-computability must be distinguished from computational complexity: a problem may require enormous computational resources while remaining computable in principle. A non-computable problem, by contrast, admits no algorithm that solves every instance, regardless of the computational resources available.
 
 A fundamental example is the \emph{halting problem}\index{Halting problem}, which asks whether an arbitrary Turing machine eventually halts on a given input. Formally, define the function
 \[
@@ -249,7 +244,7 @@ A fundamental example is the \emph{halting problem}\index{Halting problem}, whic
 0 & \text{if } T(s)\uparrow,
 \end{cases}
 \]
-where $\langle T\rangle$ denotes the binary encoding of a Turing machine $T$, and $s\in\mathcal{B}^\ast$ is its input.
+where $\langle T\rangle$ denotes a valid binary encoding of a Turing machine $T$, and $s\in\mathcal{B}^\ast$ is its input. The function is defined for every valid machine encoding and every binary input string.
 
 \begin{proposition}[Halting Problem]
 \label{th:halting-problem}
@@ -257,14 +252,14 @@ The function $\operatorname{HALT}$ is not computable.
 \end{proposition}
 
 \begin{proof}
-Suppose, for contradiction, that a Turing machine computes $\operatorname{HALT}$ for every machine--input pair. Construct a new Turing machine $D$ that, given the encoding $\langle T\rangle$ of a machine $T$, behaves as follows:
+Suppose, for contradiction, that a Turing machine computes $\operatorname{HALT}$ for every valid machine--input pair. Construct a new Turing machine $D$ that, given the encoding $\langle T\rangle$ of a machine $T$, behaves as follows:
 
 \begin{itemize}
     \item If $\operatorname{HALT}(\langle T\rangle,\langle T\rangle)=1$, then $D$ runs indefinitely.
     \item If $\operatorname{HALT}(\langle T\rangle,\langle T\rangle)=0$, then $D$ halts.
 \end{itemize}
 
-Now consider the execution of $D$ on its own encoding $\langle D\rangle$. If $\operatorname{HALT}(\langle D\rangle,\langle D\rangle)=1$, then $D$ does not halt, contradicting the answer of $\operatorname{HALT}$. Conversely, if $\operatorname{HALT}(\langle D\rangle,\langle D\rangle)=0$, then $D$ halts, again contradicting the answer. Therefore, no Turing machine can compute $\operatorname{HALT}$ for every machine--input pair.
+Now consider the execution of $D$ on its own encoding $\langle D\rangle$. If $\operatorname{HALT}(\langle D\rangle,\langle D\rangle)=1$, then $D$ does not halt, contradicting the answer of $\operatorname{HALT}$. Conversely, if $\operatorname{HALT}(\langle D\rangle,\langle D\rangle)=0$, then $D$ halts, again contradicting the answer. Therefore, no Turing machine can compute $\operatorname{HALT}$ for every valid machine--input pair.
 \end{proof}
 
 The halting problem establishes an intrinsic limitation of computation: although a terminating computation can be executed and its result obtained, there is no general procedure for determining whether an arbitrary computation will terminate.
@@ -273,7 +268,7 @@ The halting problem establishes an intrinsic limitation of computation: although
 
 \subsection*{Computable Functions and Sets}
 
-Every Turing machine $T$ defines a partial function from binary strings to binary strings: for each input $s\in\mathcal{B}^\ast$, the function returns $T(s)$ if the computation halts, and remains undefined otherwise. This correspondence provides the basis for defining computable functions.
+Every Turing machine $T$ determines a partial function from binary strings to binary strings: for each input $s\in\mathcal{B}^\ast$, the function returns $T(s)$ if the computation halts, and remains undefined otherwise. This correspondence provides the basis for defining computable functions.
 
 \begin{definition}
 \label{def:computable-function}
@@ -290,7 +285,11 @@ T(s)=f(s).
 The function $f$ is \emph{total computable}, or simply \emph{computable}, if it is partial computable and $\operatorname{dom}(f)=\mathcal{B}^\ast$.
 \end{definition}
 
-The distinction is fundamental: a partial computable function may be undefined on some inputs, whereas a total computable function must produce an output for every input. For example, the universal Turing machine introduced earlier defines a partial computable function, since it returns the output of a simulated computation when that computation halts, but remains undefined otherwise.
+The distinction is fundamental: a partial computable function may be undefined on some inputs, whereas a total computable function must produce an output for every input. For example, a universal Turing machine defines a partial computable function, since it returns the output of a simulated computation when that computation halts, but remains undefined when the simulated computation does not terminate.
+
+The notion of computability extends to functions involving other mathematical objects through their effective binary encodings. In particular, a function of several arguments can be computed by a Turing machine operating on a structured encoding of those arguments. We write $T(s_1,\ldots,s_k)$ as an abbreviation for $T(\langle s_1,\ldots,s_k\rangle)$, unless a different input convention is explicitly specified.
+
+A function may also be total on a specified subset $A\subseteq\mathcal{B}^\ast$ without being total on $\mathcal{B}^\ast$. We say that such a function is computable on $A$ if a Turing machine halts and produces the correct output for every input in $A$. No requirement is imposed on the behavior of the machine outside $A$, unless explicitly stated. In particular, computability on a specified domain does not imply that membership in that domain is decidable.
 
 The notions of computability can also be applied to sets through their membership functions.
 
@@ -299,7 +298,7 @@ The notions of computability can also be applied to sets through their membershi
 \index{Computably enumerable set}
 Let $A\subseteq\mathcal{B}^\ast$ be a set of binary strings. The set $A$ is \emph{decidable}, or \emph{computable}, if its characteristic function $1_A$ is total computable.
 
-The set $A$ is \emph{computably enumerable} if the partial function
+The set $A$ is \emph{computably enumerable}, also called \emph{recursively enumerable}\index{Recursively enumerable set}, if the partial function
 \[
 \psi_A(s)=
 \begin{cases}
@@ -312,15 +311,17 @@ is partial computable.
 
 A decidable set admits an algorithm that always determines whether a given string belongs to it. A computably enumerable set, by contrast, admits an algorithm that recognizes its members but may run indefinitely on strings outside the set. Equivalently, its elements can be effectively enumerated, possibly with repetitions.
 
+A set of binary strings is computably enumerable if and only if it is the domain of a partial computable function. Indeed, the domain of a partial computable function can be recognized by simulating the corresponding computation and accepting the input whenever the computation halts. Conversely, if a set $A$ is computably enumerable, it is the domain of the partial computable function $\psi_A$ introduced above.
+
 \begin{example}
 Consider the set of halting machine--input pairs
 \[
 H=\{\langle\langle T\rangle,s\rangle:T(s)\downarrow\}.
 \]
-This set is computably enumerable: given a machine $T$ and an input $s$, we can simulate $T(s)$ and accept the pair if the computation halts. However, by Proposition \ref{th:halting-problem}, $H$ is not decidable, since no algorithm can determine whether every arbitrary computation will halt.
+This set is computably enumerable, since it is the halting domain of a universal machine constructed to remain undefined on malformed machine--input encodings. However, by Proposition \ref{th:halting-problem}, $H$ is not decidable, since a decision procedure for membership in $H$ would solve the halting problem.
 \end{example}
 
-An important technique for enumerating computable results is \emph{dovetailing}\index{Dovetailing}. Suppose we have an enumerable collection of computations $T_1,T_2,\ldots$. Rather than executing each computation to completion before starting the next, we proceed in stages. At stage $n$, we simulate the first $n$ computations for $n$ steps each, recording any that halt. In this way, every terminating computation will eventually be discovered, even if some other computations never terminate.
+An important technique for enumerating computational results is \emph{dovetailing}\index{Dovetailing}. Suppose we have an effectively enumerable sequence of computations $C_1,C_2,\ldots$, whose machines and inputs can be obtained computably from their indices. Rather than executing each computation to completion before starting the next, we proceed in stages. At stage $n$, we simulate the first $n$ computations for $n$ steps each, recording any that halt. In this way, every terminating computation will eventually be discovered, even if some other computations never terminate.
 
 The distinction between decidability and computable enumerability can be characterized through the complement of a set.
 
@@ -329,20 +330,71 @@ A set $A\subseteq\mathcal{B}^\ast$ is decidable if and only if both $A$ and its 
 \end{proposition}
 
 \begin{proof}
-If $A$ is decidable, its characteristic function $1_A$ is computable. Therefore, membership in both $A$ and $A^c$ can be decided, and both sets are computably enumerable.
+If $A$ is decidable, its characteristic function $1_A$ is computable. Consequently, we can construct a machine that halts precisely on inputs belonging to $A$, and another that halts precisely on inputs belonging to $A^c$. Hence both sets are computably enumerable.
 
-Conversely, suppose that $A$ and $A^c$ are computably enumerable. There exist Turing machines $T_A$ and $T_{A^c}$ that recognize membership in these sets, respectively. Given an arbitrary input $s$, simulate both machines by alternating their computational steps. Since every string belongs to exactly one of $A$ and $A^c$, exactly one of the machines will eventually halt and accept. If $T_A$ accepts, return $1$; if $T_{A^c}$ accepts, return $0$. This procedure always terminates and computes $1_A$. Hence $A$ is decidable.
+Conversely, suppose that $A$ and $A^c$ are computably enumerable. There exist Turing machines $T_A$ and $T_{A^c}$ that halt precisely on the members of $A$ and $A^c$, respectively. Given an arbitrary input $s$, simulate both machines by alternating their computational steps. Since every string belongs to exactly one of $A$ and $A^c$, exactly one of the machines will eventually halt. If $T_A$ halts, return $1$; if $T_{A^c}$ halts, return $0$. This procedure always terminates and computes $1_A$. Hence $A$ is decidable.
 \end{proof}
 
-This proposition highlights a fundamental distinction between recognizing membership and deciding it. Recognizing that an element belongs to a set does not necessarily provide a procedure for determining that it does not belong. Decidability requires both possibilities to be effectively recognizable, ensuring that a definitive answer can always be obtained after a finite number of computational steps.
+This proposition highlights a fundamental distinction between recognizing membership and deciding it. Recognizing that an element belongs to a set does not necessarily provide a procedure for determining that it does not belong. Decidability requires both possibilities to be effectively recognizable.
 
-% Subsection: Oracle Turing Machine
+% Subsection: Prefix-Free Turing Machines
+
+\subsection*{Prefix-Free Turing Machines}
+
+The notion of a universal Turing machine introduced earlier imposes no restriction on the set of inputs on which a machine halts. In algorithmic information theory, however, it is useful to consider machines whose terminating inputs form a prefix-free set. This property allows computational inputs to be combined without separately encoding their lengths and provides the foundation for prefix-free Kolmogorov complexity.
+
+\begin{definition}
+A \emph{prefix-free Turing machine}\index{Prefix-free Turing machine} is a Turing machine $T$ whose halting domain
+\[
+\operatorname{dom}(T) =\{a\in\mathcal{B}^\ast:T(a)\downarrow\}
+\]
+is prefix-free. That is, no input on which the machine halts is a proper prefix of another input on which it halts.
+\end{definition}
+
+Prefix-freeness is a property of the halting domain of a machine, rather than of its binary encoding or its possible outputs.
+
+More generally, we consider machines operating on two binary inputs, written $T(a,b)$, where $a$ is the computational input and $b$ is an auxiliary input representing additional information. Such a machine is prefix-free if, for every fixed auxiliary input $b\in\mathcal{B}^\ast$, the set
+\[
+\{a\in\mathcal{B}^\ast:T(a,b)\downarrow\}
+\]
+is prefix-free. The auxiliary input is supplied separately and is not subject to any prefix-free condition. Unconditional computation can be regarded as the particular case $b=\lambda$, where $\lambda$ denotes the empty string.
+
+Although ordinary Turing machines can be effectively enumerated, there is no general algorithm for determining whether an arbitrary machine is prefix-free. Nevertheless, it is possible to construct an effectively enumerable family of prefix-free Turing machines capable of realizing every prefix-free partial computable function. Such a family can be constructed from an effective enumeration of ordinary Turing machines. For each machine and each fixed auxiliary input, terminating computations are enumerated by dovetailing in a fixed effective order. A terminating input is accepted only if its inclusion preserves the prefix-freeness of the set of previously accepted inputs. The resulting machine halts precisely on the accepted inputs, returning the outputs of the corresponding computations. If the original machine is already prefix-free, every terminating input is accepted, and the transformation preserves the partial function computed by the machine.
+
+Of particular importance in algorithmic information theory are universal prefix-free Turing machines that can simulate other prefix-free machines with only a constant additional cost in program length. We adopt the following simulation-based formulation of optimal universality.
+
+\begin{definition}
+An \emph{optimal universal prefix-free Turing machine}\index{Optimal universal prefix-free Turing machine} is a prefix-free Turing machine $U$ such that, for every prefix-free Turing machine $T$, there exists a binary string $w_T$ satisfying
+\[
+U(w_Ta,b)\downarrow \iff T(a,b)\downarrow
+\]
+for every $a,b\in\mathcal{B}^\ast$, and, whenever these computations halt,
+\[
+U(w_Ta,b)=T(a,b).
+\]
+\end{definition}
+
+The string $w_T$ identifies the machine to be simulated. Since $l(w_Ta)=l(w_T)+l(a)$, the additional program length is a constant that depends only on the simulated machine $T$, independently of its computational and auxiliary inputs. Restricting the simulated machines to prefix-free Turing machines makes this constant-overhead simulation possible without violating the prefix-freeness of the halting domain of $U$. It is precisely this constant-overhead simulation property that makes the universal prefix-free Turing machine \emph{optimal}.
+
+The existence of an optimal universal prefix-free Turing machine follows from the effectively enumerable family constructed above. Consider such a family of prefix-free machines $T_1, T_2, T_3, \ldots$, and assign to each machine $T_i$ a self-delimiting identifier $w_i=\overline{\langle i\rangle}$. A universal machine $U$ can recover the identifier from an input of the form $w_i a$, obtain the corresponding machine $T_i$ from the enumeration, and simulate its computation on inputs $a$ and $b$. Thus,
+\[
+U(w_i a,b)\downarrow \iff T_i(a,b)\downarrow,
+\]
+and, whenever these computations halt,
+\[
+U(w_i a,b)=T_i(a,b).
+\]
+The machine $U$ remains undefined on inputs that do not contain a valid machine identifier.
+
+For every fixed auxiliary input, the halting domain of $U$ is prefix-free. Inputs identifying different machines cannot be prefixes of one another because their identifiers are self-delimiting, while inputs identifying the same machine satisfy prefix-freeness because the corresponding machine is prefix-free. Moreover, since every prefix-free partial computable function is realized by a machine in the family, $U$ can simulate any prefix-free Turing machine with a constant additional program length. Hence, $U$ is an optimal universal prefix-free Turing machine.
+
+% Subsection: Oracle Turing Machines
 
 \subsection*{Oracle Turing Machines}
 
 An \emph{oracle Turing machine}\index{Oracle Turing machine} extends an ordinary Turing machine by allowing it to query an external source of information, called an \emph{oracle}\index{Oracle}. An oracle is an abstract device that provides answers to specific questions, even when those answers cannot be computed by an ordinary Turing machine. Oracle machines are therefore mathematical constructs used to investigate the limits of computation rather than physical computing devices.
 
-Formally, an oracle is specified by a set $\mathcal{O}\subseteq\mathcal{B}^\ast$. An oracle Turing machine operates like an ordinary Turing machine but may, at any step, query whether a string $s\in\mathcal{B}^\ast$ belongs to $\mathcal{O}$. The oracle immediately returns $1$ if $s\in\mathcal{O}$ and $0$ otherwise. The machine can then continue its computation using the answer received. Figure \ref{fig:Oracle-Turing-Machine} illustrates this model.
+Formally, an oracle is specified by a set $\mathcal{O}\subseteq\mathcal{B}^\ast$. An oracle Turing machine operates like an ordinary Turing machine but may perform an additional operation: querying whether a string $s\in\mathcal{B}^\ast$ belongs to $\mathcal{O}$. The oracle immediately returns $1$ if $s\in\mathcal{O}$ and $0$ otherwise. The machine can then continue its computation using the answer received. Figure \ref{fig:Oracle-Turing-Machine} illustrates this model.
 
 \begin{figure}[t]
 \centering
@@ -390,28 +442,30 @@ The machine $M$ is specified by a finite program, independently of the oracle. A
 \begin{example}
 Consider the halting problem introduced in Proposition \ref{th:halting-problem}. Let
 \[
-\mathcal{O}_H = \{\langle\langle T\rangle,s\rangle : T(s)\downarrow\}
+\mathcal{O}_H=\{\langle\langle T\rangle,s\rangle:T(s)\downarrow\}
 \]
-be the set of all machine--input pairs for which the computation terminates. An oracle machine with access to $\mathcal{O}_H$ can decide whether any given Turing machine halts on a particular input by querying the oracle. Since the halting problem is undecidable, this oracle cannot be implemented by an ordinary Turing machine.
+be the set of all valid machine--input encodings for which the computation terminates. An oracle machine with access to $\mathcal{O}_H$ can decide whether any given Turing machine halts on a particular input by querying the oracle. Since the halting problem is undecidable, this oracle cannot be implemented by an ordinary Turing machine.
 \end{example}
 
 The computational capabilities of an oracle machine depend on the oracle available to it. This motivates the concept of \emph{relative computability}\index{Relative computability}.
 
 \begin{definition}
 \index{Oracle computable function}
-A partial function $f:\mathcal{B}^\ast\rightharpoonup\mathcal{B}^\ast$ is \emph{computable relative to $\mathcal{O}$}, or \emph{$\mathcal{O}$-computable}, if there exists an oracle Turing machine $M^{\mathcal{O}}$ such that, for every $s\in\mathcal{B}^\ast$,
+A partial function $f:\mathcal{B}^\ast\rightharpoonup\mathcal{B}^\ast$ is \emph{partial computable relative to $\mathcal{O}$}, or \emph{partial $\mathcal{O}$-computable}, if there exists an oracle Turing machine $M^{\mathcal{O}}$ such that, for every $s\in\mathcal{B}^\ast$,
 \[
-M^{\mathcal{O}}(s)\downarrow \iff s\in\operatorname{dom}(f),
+M^{\mathcal{O}}(s)\downarrow
+\iff s\in\operatorname{dom}(f),
 \]
 and, whenever $f(s)$ is defined,
 \[
 M^{\mathcal{O}}(s)=f(s).
 \]
+The function $f$ is \emph{computable relative to $\mathcal{O}$}, or \emph{$\mathcal{O}$-computable}, if it is partial computable relative to $\mathcal{O}$ and $\operatorname{dom}(f)=\mathcal{B}^\ast$.
 \end{definition}
 
-Every ordinary computable function is computable relative to any oracle, since the machine may simply ignore the oracle. Conversely, if $\mathcal{O}$ is decidable, any query to it can be simulated by an ordinary Turing machine. In this case, oracle computation does not increase computational power. Non-computable oracles, however, may allow machines to compute functions that are not ordinarily computable.
+Every ordinary partial computable function is partial computable relative to any oracle, since the machine may simply ignore the oracle. Conversely, if $\mathcal{O}$ is decidable, any query to it can be simulated by an ordinary Turing machine. In this case, oracle computation does not increase computational power. If $\mathcal{O}$ is not decidable, its characteristic function is computable relative to $\mathcal{O}$ but is not ordinarily computable.
 
-Oracle computation thus provides a formal framework for studying computation relative to additional information. It distinguishes the finite computational procedure executed by a machine from the information supplied by an external source, without requiring that this information be computable or finitely encoded.
+Oracle computation thus provides a formal framework for studying computation relative to additional information. It distinguishes the finite computational procedure executed by a machine from the information supplied by an external source, without requiring that this information be computable or finitely encoded. The use of representation oracles in the theory of nescience is motivated by this distinction, although their internal reconstruction functions need not constitute computations performed by oracle Turing machines.
 
 %
 % Section: Kolmogorov Complexity
